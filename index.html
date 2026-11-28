@@ -12,7 +12,7 @@
             --bg-surface-2: #11192a;
             --bg-elevated: #162035;
             --bg-input: #0a0f1a;
-            --bg-glass: rgba(13, 19, 32, 0.8);
+            --bg-glass: rgba(13, 19, 32, 0.82);
 
             --text-main: #f1f5f9;
             --text-soft: #cbd5e1;
@@ -20,8 +20,17 @@
 
             --accent: #3b82f6;
             --accent-hover: #2563eb;
-            --accent-cyan: #38bdf8;
-            --accent-soft: rgba(59, 130, 246, 0.14);
+            --accent-2: #38bdf8;
+            --accent-light: #7dd3fc;
+            --accent-rgb: 59, 130, 246;
+            --accent-2-rgb: 56, 189, 248;
+
+            --btn-text: #ffffff;
+            --btn-grad: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
+            --btn-shadow: rgba(37, 99, 235, 0.52);
+
+            --bg-glow-1: rgba(37, 99, 235, 0.18);
+            --bg-glow-2: rgba(6, 182, 212, 0.08);
 
             --border: rgba(148, 163, 184, 0.13);
             --border-strong: rgba(148, 163, 184, 0.26);
@@ -31,6 +40,98 @@
             --radius-lg: 16px;
             --shadow-card: 0 12px 32px -8px rgba(0, 0, 0, 0.55);
             --anim-mult: 1;
+        }
+
+        [data-theme="crimson"] {
+            --bg-main: #0d0609;
+            --bg-surface: #180c12;
+            --bg-surface-2: #1f1017;
+            --bg-elevated: #29151e;
+            --bg-input: #12080d;
+            --bg-glass: rgba(24, 12, 18, 0.84);
+
+            --accent: #ef4444;
+            --accent-hover: #dc2626;
+            --accent-2: #fb7185;
+            --accent-light: #fda4af;
+            --accent-rgb: 239, 68, 68;
+            --accent-2-rgb: 251, 113, 133;
+
+            --btn-text: #ffffff;
+            --btn-grad: linear-gradient(180deg, #ef4444 0%, #dc2626 100%);
+            --btn-shadow: rgba(220, 38, 38, 0.5);
+
+            --bg-glow-1: rgba(220, 38, 38, 0.19);
+            --bg-glow-2: rgba(244, 63, 94, 0.09);
+        }
+
+        [data-theme="amethyst"] {
+            --bg-main: #090612;
+            --bg-surface: #120d22;
+            --bg-surface-2: #17112b;
+            --bg-elevated: #20183a;
+            --bg-input: #0d0919;
+            --bg-glass: rgba(18, 13, 34, 0.84);
+
+            --accent: #a855f7;
+            --accent-hover: #9333ea;
+            --accent-2: #e879f9;
+            --accent-light: #d8b4fe;
+            --accent-rgb: 168, 85, 247;
+            --accent-2-rgb: 232, 121, 249;
+
+            --btn-text: #ffffff;
+            --btn-grad: linear-gradient(180deg, #a855f7 0%, #9333ea 100%);
+            --btn-shadow: rgba(147, 51, 234, 0.5);
+
+            --bg-glow-1: rgba(147, 51, 234, 0.2);
+            --bg-glow-2: rgba(217, 70, 239, 0.09);
+        }
+
+        [data-theme="emerald"] {
+            --bg-main: #050c0a;
+            --bg-surface: #0b1814;
+            --bg-surface-2: #0f201a;
+            --bg-elevated: #142b23;
+            --bg-input: #08120e;
+            --bg-glass: rgba(11, 24, 20, 0.84);
+
+            --accent: #10b981;
+            --accent-hover: #059669;
+            --accent-2: #34d399;
+            --accent-light: #6ee7b7;
+            --accent-rgb: 16, 185, 129;
+            --accent-2-rgb: 52, 211, 153;
+
+            --btn-text: #ffffff;
+            --btn-grad: linear-gradient(180deg, #10b981 0%, #059669 100%);
+            --btn-shadow: rgba(5, 150, 105, 0.5);
+
+            --bg-glow-1: rgba(5, 150, 105, 0.18);
+            --bg-glow-2: rgba(20, 184, 166, 0.09);
+        }
+
+        [data-theme="gold"] {
+            --bg-main: #0c0a05;
+            --bg-surface: #17130a;
+            --bg-surface-2: #1f190e;
+            --bg-elevated: #292112;
+            --bg-input: #110e07;
+            --bg-glass: rgba(23, 19, 10, 0.84);
+
+            --accent: #eab308;
+            --accent-hover: #ca8a04;
+            --accent-2: #fde047;
+            --accent-light: #fef08a;
+            --accent-rgb: 234, 179, 8;
+            --accent-2-rgb: 253, 224, 71;
+
+            --btn-text: #110e07;
+            --btn-grad: linear-gradient(180deg, #facc15 0%, #ca8a04 100%);
+            --btn-shadow: rgba(202, 138, 4, 0.45);
+
+            --bg-glow-1: rgba(202, 138, 4, 0.18);
+            --bg-glow-2: rgba(245, 158, 11, 0.09);
         }
 
         * {
@@ -47,8 +148,8 @@
             font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
             background-color: var(--bg-main);
             background-image:
-                radial-gradient(ellipse 80% 50% at 50% -10%, rgba(37, 99, 235, 0.18), transparent 70%),
-                radial-gradient(circle at 85% 15%, rgba(6, 182, 212, 0.08), transparent 40%),
+                radial-gradient(ellipse 80% 50% at 50% -10%, var(--bg-glow-1), transparent 70%),
+                radial-gradient(circle at 85% 15%, var(--bg-glow-2), transparent 40%),
                 linear-gradient(rgba(148, 163, 184, 0.025) 1px, transparent 1px),
                 linear-gradient(90deg, rgba(148, 163, 184, 0.025) 1px, transparent 1px);
             background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
@@ -58,6 +159,7 @@
             padding: 24px 20px 72px;
             -webkit-font-smoothing: antialiased;
             min-height: 100vh;
+            transition: background-color 0.25s ease;
         }
 
         .tabular {
@@ -70,7 +172,7 @@
         }
 
         :focus-visible {
-            outline: 2px solid var(--accent-cyan);
+            outline: 2px solid var(--accent-2);
             outline-offset: 2px;
         }
 
@@ -101,18 +203,18 @@
             width: 42px;
             height: 42px;
             border-radius: 11px;
-            background: linear-gradient(135deg, rgba(59, 130, 246, 0.22), rgba(6, 182, 212, 0.14));
-            border: 1px solid rgba(59, 130, 246, 0.38);
+            background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.24), rgba(var(--accent-2-rgb), 0.14));
+            border: 1px solid rgba(var(--accent-rgb), 0.42);
             display: grid;
             place-items: center;
             flex-shrink: 0;
-            box-shadow: 0 0 20px rgba(59, 130, 246, 0.2);
+            box-shadow: 0 0 20px rgba(var(--accent-rgb), 0.22);
         }
 
         .brand-emblem svg {
             width: 22px;
             height: 22px;
-            color: #60a5fa;
+            color: var(--accent-light);
         }
 
         .brand h1 {
@@ -133,9 +235,9 @@
             letter-spacing: 0.09em;
             padding: 3px 8px;
             border-radius: 6px;
-            background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(56, 189, 248, 0.14));
-            color: #7dd3fc;
-            border: 1px solid rgba(56, 189, 248, 0.35);
+            background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.2), rgba(var(--accent-2-rgb), 0.14));
+            color: var(--accent-light);
+            border: 1px solid rgba(var(--accent-2-rgb), 0.36);
         }
 
         .brand p {
@@ -182,9 +284,9 @@
         }
 
         .tab-btn.active {
-            background: linear-gradient(180deg, #3b82f6, #2563eb);
-            color: #fff;
-            box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            background: var(--btn-grad);
+            color: var(--btn-text);
+            box-shadow: 0 4px 14px var(--btn-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.22);
         }
 
         .tab-pill-count {
@@ -197,8 +299,8 @@
         }
 
         .tab-btn.active .tab-pill-count {
-            background: rgba(255, 255, 255, 0.22);
-            color: #fff;
+            background: rgba(0, 0, 0, 0.2);
+            color: var(--btn-text);
         }
 
         .btn-ghost {
@@ -370,18 +472,18 @@
 
         input:focus, select:focus, textarea:focus {
             border-color: var(--accent);
-            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18);
-            background-color: #0d1422;
+            box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.2);
+            background-color: var(--bg-surface);
         }
 
         .btn-primary {
-            background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
-            color: #fff;
-            border: 1px solid rgba(96, 165, 250, 0.35);
+            background: var(--btn-grad);
+            color: var(--btn-text);
+            border: 1px solid rgba(var(--accent-2-rgb), 0.38);
             padding: 10px 20px;
             border-radius: 10px;
             cursor: pointer;
-            font-weight: 650;
+            font-weight: 700;
             font-size: 0.92rem;
             transition: transform 0.12s ease, box-shadow 0.2s ease, filter 0.2s ease;
             text-decoration: none;
@@ -389,13 +491,13 @@
             align-items: center;
             justify-content: center;
             gap: 8px;
-            box-shadow: 0 6px 20px -4px rgba(37, 99, 235, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+            box-shadow: 0 6px 20px -4px var(--btn-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.25);
             white-space: nowrap;
         }
 
         .btn-primary:hover {
             filter: brightness(1.08);
-            box-shadow: 0 8px 26px -4px rgba(59, 130, 246, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+            box-shadow: 0 8px 26px -4px var(--btn-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.3);
         }
 
         .btn-primary:active {
@@ -403,9 +505,9 @@
         }
 
         .btn-secondary-glow {
-            background: linear-gradient(180deg, rgba(14, 165, 233, 0.18), rgba(37, 99, 235, 0.16));
-            color: #bae6fd;
-            border: 1px solid rgba(56, 189, 248, 0.38);
+            background: linear-gradient(180deg, rgba(var(--accent-2-rgb), 0.18), rgba(var(--accent-rgb), 0.15));
+            color: var(--accent-light);
+            border: 1px solid rgba(var(--accent-2-rgb), 0.38);
             padding: 10px 15px;
             border-radius: 10px;
             cursor: pointer;
@@ -421,8 +523,8 @@
         }
 
         .btn-secondary-glow:hover {
-            background: linear-gradient(180deg, rgba(14, 165, 233, 0.28), rgba(37, 99, 235, 0.25));
-            border-color: rgba(56, 189, 248, 0.65);
+            background: linear-gradient(180deg, rgba(var(--accent-2-rgb), 0.28), rgba(var(--accent-rgb), 0.24));
+            border-color: rgba(var(--accent-2-rgb), 0.65);
             color: #fff;
         }
 
@@ -445,9 +547,9 @@
 
         .btn-copy:hover,
         .btn-card-action:hover {
-            border-color: rgba(59, 130, 246, 0.55);
+            border-color: rgba(var(--accent-rgb), 0.55);
             color: var(--text-main);
-            background: rgba(59, 130, 246, 0.1);
+            background: rgba(var(--accent-rgb), 0.12);
         }
 
         .btn-copy.copied {
@@ -457,9 +559,9 @@
         }
 
         .btn-card-action.is-pinned {
-            background: rgba(56, 189, 248, 0.16);
-            border-color: rgba(56, 189, 248, 0.5);
-            color: #7dd3fc;
+            background: rgba(var(--accent-2-rgb), 0.16);
+            border-color: rgba(var(--accent-2-rgb), 0.52);
+            color: var(--accent-light);
         }
 
         .card-actions-group {
@@ -578,9 +680,9 @@
             font-size: 0.75rem;
             padding: 2px 7px;
             border-radius: 999px;
-            background: rgba(59, 130, 246, 0.16);
-            color: #93c5fd;
-            border: 1px solid rgba(59, 130, 246, 0.3);
+            background: rgba(var(--accent-rgb), 0.16);
+            color: var(--accent-light);
+            border: 1px solid rgba(var(--accent-rgb), 0.34);
             font-variant-numeric: tabular-nums;
         }
 
@@ -623,7 +725,7 @@
         }
 
         .anim-status-hint.is-rolling {
-            color: var(--accent-cyan);
+            color: var(--accent-2);
             font-weight: 600;
         }
 
@@ -637,7 +739,7 @@
             position: relative;
             overflow: hidden;
             background:
-                radial-gradient(circle at 50% 0%, rgba(59, 130, 246, 0.08), transparent 65%),
+                radial-gradient(circle at 50% 0%, rgba(var(--accent-rgb), 0.09), transparent 65%),
                 var(--bg-surface);
             border: 1px solid var(--border);
             border-radius: var(--radius-lg);
@@ -672,11 +774,11 @@
             width: 56px;
             height: 56px;
             border-radius: 16px;
-            background: rgba(59, 130, 246, 0.1);
-            border: 1px solid rgba(59, 130, 246, 0.25);
+            background: rgba(var(--accent-rgb), 0.12);
+            border: 1px solid rgba(var(--accent-rgb), 0.28);
             display: grid;
             place-items: center;
-            color: #60a5fa;
+            color: var(--accent-light);
         }
 
         .empty-stage-box h3 {
@@ -846,7 +948,7 @@
         }
 
         .lot-desc {
-            background: rgba(6, 9, 17, 0.58);
+            background: rgba(4, 6, 12, 0.58);
             padding: 13px 14px;
             border-radius: 9px;
             border: 1px solid var(--border);
@@ -860,8 +962,8 @@
 
         /* Анимация 1: Печать Хаоса */
         .portal-stage {
-            --portal-color: #3b82f6;
-            --portal-rgb: 59, 130, 246;
+            --portal-color: var(--accent);
+            --portal-rgb: var(--accent-rgb);
             margin: auto;
             display: flex;
             flex-direction: column;
@@ -1093,8 +1195,8 @@
             bottom: 0;
             width: 2px;
             transform: translateX(-50%);
-            background: linear-gradient(180deg, #38bdf8, #3b82f6, #38bdf8);
-            box-shadow: 0 0 12px rgba(56, 189, 248, 0.8);
+            background: linear-gradient(180deg, var(--accent-2), var(--accent), var(--accent-2));
+            box-shadow: 0 0 12px rgba(var(--accent-2-rgb), 0.8);
             z-index: 4;
             pointer-events: none;
         }
@@ -1111,12 +1213,12 @@
 
         .roulette-pointer::before {
             top: 0;
-            border-top: 9px solid #38bdf8;
+            border-top: 9px solid var(--accent-2);
         }
 
         .roulette-pointer::after {
             bottom: 0;
-            border-bottom: 9px solid #38bdf8;
+            border-bottom: 9px solid var(--accent-2);
         }
 
         .roulette-track {
@@ -1193,11 +1295,11 @@
         }
 
         .lot-card.is-decrypting {
-            border-color: rgba(56, 189, 248, 0.45);
+            border-color: rgba(var(--accent-2-rgb), 0.45);
         }
 
         .lot-card.is-decrypting .lot-desc {
-            color: #7dd3fc;
+            color: var(--accent-light);
         }
 
         /* История */
@@ -1513,7 +1615,7 @@
 
         .range-track-fill {
             background: var(--accent);
-            box-shadow: 0 0 10px rgba(59, 130, 246, 0.35);
+            box-shadow: 0 0 10px rgba(var(--accent-rgb), 0.35);
         }
 
         .range-slider-wrap input[type="range"] {
@@ -1554,7 +1656,7 @@
         }
 
         .range-slider-wrap input[type="range"]:focus-visible::-webkit-slider-thumb {
-            box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.35);
+            box-shadow: 0 0 0 4px rgba(var(--accent-2-rgb), 0.35);
         }
 
         .range-slider-wrap input[type="range"]::-webkit-slider-thumb:hover {
@@ -1586,6 +1688,11 @@
             margin-bottom: 14px;
             font-size: 0.88rem;
             color: var(--text-muted);
+        }
+
+        .db-limit-note {
+            margin-left: 8px;
+            color: var(--accent-light);
         }
 
         .view-switcher {
@@ -1691,7 +1798,7 @@
         .db-card-desc {
             font-size: 0.89rem;
             color: var(--text-soft);
-            background: rgba(6, 9, 17, 0.5);
+            background: rgba(4, 6, 12, 0.5);
             border: 1px solid var(--border);
             padding: 10px 12px;
             border-radius: 8px;
@@ -1801,7 +1908,7 @@
             padding: 13px 15px;
             font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
             font-size: 0.84rem;
-            color: #93c5fd;
+            color: var(--accent-light);
             white-space: pre-wrap;
             word-break: break-word;
             line-height: 1.55;
@@ -1887,7 +1994,7 @@
             margin: auto;
         }
 
-        /* Модальное окно просмотра лота */
+        /* Модальные окна */
         .modal-backdrop {
             position: fixed;
             inset: 0;
@@ -1919,6 +2026,125 @@
             transform: none;
         }
 
+        /* Модалка настроек и выбор тем */
+        .settings-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius-lg);
+            padding: 22px 24px;
+            box-shadow: var(--inner-highlight), 0 24px 60px rgba(0, 0, 0, 0.65);
+        }
+
+        .settings-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 14px;
+            margin-bottom: 18px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .settings-header h2 {
+            font-size: 1.12rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .settings-section-title {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .theme-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        .theme-option {
+            width: 100%;
+            background: var(--bg-surface-2);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 12px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            cursor: pointer;
+            text-align: left;
+            font-family: inherit;
+            color: var(--text-main);
+            transition: border-color 0.16s ease, background 0.16s ease, transform 0.12s ease;
+        }
+
+        .theme-option:hover {
+            border-color: var(--border-strong);
+            background: var(--bg-elevated);
+            transform: translateY(-1px);
+        }
+
+        .theme-option.is-active {
+            border-color: var(--accent);
+            background: rgba(var(--accent-rgb), 0.12);
+            box-shadow: 0 0 0 1px rgba(var(--accent-rgb), 0.35), var(--inner-highlight);
+        }
+
+        .theme-option-left {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .theme-swatch {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .theme-swatch-dot {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+        }
+
+        .theme-option-name {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .theme-option-desc {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 1px;
+        }
+
+        .theme-check {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--accent-light);
+            opacity: 0;
+            white-space: nowrap;
+        }
+
+        .theme-option.is-active .theme-check {
+            opacity: 1;
+        }
+
         /* Toast */
         .toast {
             position: fixed;
@@ -1927,7 +2153,7 @@
             z-index: 110;
             background: var(--bg-elevated);
             color: var(--text-main);
-            border: 1px solid rgba(56, 189, 248, 0.35);
+            border: 1px solid rgba(var(--accent-2-rgb), 0.4);
             border-radius: 10px;
             padding: 10px 15px;
             font-size: 0.86rem;
@@ -1957,7 +2183,7 @@
                 </svg>
             </div>
             <div>
-                <h1>Chaos Gacha <span class="brand-badge">Blue Edition</span></h1>
+                <h1>Chaos Gacha <span class="brand-badge" id="brand-edition-badge">Blue Edition</span></h1>
                 <p>Боги Хаоса благословили тебя!</p>
             </div>
         </div>
@@ -1980,6 +2206,10 @@
             <button type="button" class="btn-ghost" id="btn-toggle-sources">
                 <span class="source-dot" id="global-source-dot" aria-hidden="true"></span>
                 <span>Источники</span>
+            </button>
+            <button type="button" class="btn-ghost" id="btn-open-settings" title="Настройки оформления">
+                <span aria-hidden="true">⚙️</span>
+                <span>Настройки</span>
             </button>
         </div>
     </header>
@@ -2281,7 +2511,7 @@
         <div class="db-meta-bar">
             <div>
                 Найдено: <strong id="db-counter" class="tabular" style="color: var(--text-main);">0</strong>
-                <span id="db-limit-note" class="tabular" style="margin-left: 8px; color: #60a5fa;"></span>
+                <span id="db-limit-note" class="db-limit-note tabular"></span>
             </div>
             <div class="view-switcher">
                 <button type="button" class="view-btn active" data-view="grid">Карточки</button>
@@ -2356,6 +2586,21 @@
     <div class="modal-dialog" id="lot-modal-content"></div>
 </div>
 
+<!-- Модальное окно настроек (цветовые темы) -->
+<div class="modal-backdrop hidden" id="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
+    <div class="modal-dialog">
+        <div class="settings-card">
+            <div class="settings-header">
+                <h2 id="settings-modal-title">⚙️ Настройки оформления</h2>
+                <button type="button" class="btn-card-action" id="btn-close-settings" title="Закрыть" aria-label="Закрыть настройки">✕</button>
+            </div>
+
+            <div class="settings-section-title">Цветовая тема (скин сайта)</div>
+            <div class="theme-grid" id="theme-list"></div>
+        </div>
+    </div>
+</div>
+
 <div class="toast" id="app-toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -2367,13 +2612,58 @@
     const SOUND_STORAGE_KEY = 'chaos_gacha_sound_v1';
     const PITY_STORAGE_KEY = 'chaos_gacha_pity_v1';
     const MECHANICS_STORAGE_KEY = 'chaos_gacha_mechanics_v1';
+    const THEME_STORAGE_KEY = 'chaos_gacha_theme_v1';
 
     const PITY_THRESHOLD = 10;
+
+    const THEME_OPTIONS = [
+        {
+            id: 'blue',
+            name: 'Blue Edition',
+            desc: 'Стандартный кобальт',
+            bg: '#0d1320',
+            accent: '#3b82f6',
+            accent2: '#38bdf8'
+        },
+        {
+            id: 'crimson',
+            name: 'Crimson Chaos',
+            desc: 'Багрово-демонический',
+            bg: '#180c12',
+            accent: '#ef4444',
+            accent2: '#fb7185'
+        },
+        {
+            id: 'amethyst',
+            name: 'Void Amethyst',
+            desc: 'Фиолетовая бездна',
+            bg: '#120d22',
+            accent: '#a855f7',
+            accent2: '#e879f9'
+        },
+        {
+            id: 'emerald',
+            name: 'Emerald Cyber',
+            desc: 'Изумрудная матрица',
+            bg: '#0b1814',
+            accent: '#10b981',
+            accent2: '#34d399'
+        },
+        {
+            id: 'gold',
+            name: 'Golden Pantheon',
+            desc: 'Золото богов',
+            bg: '#17130a',
+            accent: '#eab308',
+            accent2: '#fde047'
+        }
+    ];
 
     const gachaDatabase = { abilities: [], items: [], traits: [], skills: [], familiars: [] };
     const sourceStatusState = { abilities: 'loading', items: 'loading', traits: 'loading', skills: 'loading', familiars: 'loading' };
     const categoryOrder = ['abilities', 'items', 'traits', 'skills', 'familiars'];
 
+    let currentTheme = 'blue';
     let currentRollResults = [];
     let lastRollConfig = { mode: 'standard', category: 'random', ticket: 'all_random', noDuplicates: true, oddsMode: 'uniform', catMode: 'equal' };
     let rollHistory = [];
@@ -2418,6 +2708,98 @@
         divine: [8.0, 8.9],
         transcend: [9.0, 10.0]
     };
+
+    /* =========================================================
+       ТЕМЫ ОФОРМЛЕНИЯ
+       ========================================================= */
+    function applyTheme(themeId, save = true) {
+        const meta = THEME_OPTIONS.find(t => t.id === themeId) || THEME_OPTIONS[0];
+        currentTheme = meta.id;
+
+        if (meta.id === 'blue') {
+            document.documentElement.removeAttribute('data-theme');
+        } else {
+            document.documentElement.setAttribute('data-theme', meta.id);
+        }
+
+        const badge = document.getElementById('brand-edition-badge');
+        if (badge) badge.textContent = meta.name;
+
+        if (save) {
+            try {
+                localStorage.setItem(THEME_STORAGE_KEY, meta.id);
+            } catch (e) {}
+        }
+
+        renderThemeList();
+    }
+
+    function loadThemePref() {
+        let saved = 'blue';
+        try {
+            const raw = localStorage.getItem(THEME_STORAGE_KEY);
+            if (raw && THEME_OPTIONS.some(t => t.id === raw)) saved = raw;
+        } catch (e) {}
+        applyTheme(saved, false);
+    }
+
+    function renderThemeList() {
+        const container = document.getElementById('theme-list');
+        if (!container) return;
+        container.innerHTML = '';
+
+        THEME_OPTIONS.forEach(theme => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = `theme-option ${theme.id === currentTheme ? 'is-active' : ''}`;
+            btn.addEventListener('click', () => {
+                SoundFX.click();
+                applyTheme(theme.id, true);
+                showToast(`Тема: ${theme.name}`);
+            });
+
+            const left = document.createElement('div');
+            left.className = 'theme-option-left';
+
+            const swatch = document.createElement('div');
+            swatch.className = 'theme-swatch';
+            swatch.style.background = `linear-gradient(135deg, ${theme.bg} 45%, ${theme.accent} 140%)`;
+
+            const dot = document.createElement('div');
+            dot.className = 'theme-swatch-dot';
+            dot.style.background = `linear-gradient(135deg, ${theme.accent}, ${theme.accent2})`;
+            dot.style.boxShadow = `0 0 12px ${theme.accent}`;
+            swatch.appendChild(dot);
+
+            const info = document.createElement('div');
+            const nameEl = document.createElement('div');
+            nameEl.className = 'theme-option-name';
+            nameEl.textContent = theme.name;
+
+            const descEl = document.createElement('div');
+            descEl.className = 'theme-option-desc';
+            descEl.textContent = theme.desc;
+
+            info.append(nameEl, descEl);
+            left.append(swatch, info);
+
+            const check = document.createElement('span');
+            check.className = 'theme-check';
+            check.textContent = '✓ Активна';
+
+            btn.append(left, check);
+            container.appendChild(btn);
+        });
+    }
+
+    function openSettingsModal() {
+        renderThemeList();
+        document.getElementById('settings-modal').classList.remove('hidden');
+    }
+
+    function closeSettingsModal() {
+        document.getElementById('settings-modal').classList.add('hidden');
+    }
 
     /* =========================================================
        ЗВУКОВОЙ ДВИЖОК (Web Audio API, без внешних файлов)
@@ -3797,7 +4179,7 @@
             ? currentItem.categoryKey
             : lastRollConfig.category;
 
-        let allCandidates = targetCat === 'random'
+        const allCandidates = targetCat === 'random'
             ? categoryOrder.flatMap(c => categoryPools[c])
             : [...(categoryPools[targetCat] || [])];
 
@@ -4145,6 +4527,8 @@
     /* =========================================================
        ИНИЦИАЛИЗАЦИЯ
        ========================================================= */
+    loadThemePref();
+
     document.addEventListener('DOMContentLoaded', () => {
         document.querySelectorAll('.tab-btn').forEach(btn => {
             btn.addEventListener('click', () => {
@@ -4166,6 +4550,16 @@
         document.getElementById('btn-toggle-sources').addEventListener('click', () => {
             SoundFX.click();
             document.getElementById('sources-drawer').classList.toggle('hidden');
+        });
+
+        document.getElementById('btn-open-settings').addEventListener('click', () => {
+            SoundFX.click();
+            openSettingsModal();
+        });
+
+        document.getElementById('btn-close-settings').addEventListener('click', closeSettingsModal);
+        document.getElementById('settings-modal').addEventListener('click', e => {
+            if (e.target.id === 'settings-modal') closeSettingsModal();
         });
 
         document.getElementById('btn-toggle-sound').addEventListener('click', () => {
@@ -4236,7 +4630,10 @@
         });
 
         document.addEventListener('keydown', e => {
-            if (e.key === 'Escape') closeLotModal();
+            if (e.key === 'Escape') {
+                closeLotModal();
+                closeSettingsModal();
+            }
         });
 
         ['search-name', 'search-desc'].forEach(id => {
