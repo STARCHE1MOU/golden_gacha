@@ -266,14 +266,14 @@
             background: transparent;
             color: var(--text-muted);
             border: none;
-            padding: 8px 14px;
+            padding: 8px 13px;
             border-radius: 8px;
             cursor: pointer;
-            font-size: 0.86rem;
+            font-size: 0.85rem;
             font-weight: 600;
             display: inline-flex;
             align-items: center;
-            gap: 7px;
+            gap: 6px;
             transition: color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
         }
 
@@ -288,6 +288,12 @@
             box-shadow: 0 4px 14px var(--btn-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.22);
         }
 
+        .tab-btn.curse-tab.active {
+            background: linear-gradient(180deg, #ef4444 0%, #b91c1c 100%);
+            color: #ffffff;
+            box-shadow: 0 4px 14px rgba(220, 38, 38, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        }
+
         .tab-pill-count {
             font-size: 0.72rem;
             padding: 1px 6px;
@@ -298,8 +304,8 @@
         }
 
         .tab-btn.active .tab-pill-count {
-            background: rgba(0, 0, 0, 0.2);
-            color: var(--btn-text);
+            background: rgba(0, 0, 0, 0.22);
+            color: inherit;
         }
 
         .btn-ghost {
@@ -399,7 +405,7 @@
 
         .config-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
             gap: 12px;
         }
 
@@ -503,6 +509,33 @@
             transform: translateY(1px) scale(0.99);
         }
 
+        .btn-danger-roll {
+            background: linear-gradient(180deg, #ef4444 0%, #b91c1c 100%);
+            color: #ffffff;
+            border: 1px solid rgba(252, 165, 165, 0.35);
+            padding: 10px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.92rem;
+            transition: transform 0.12s ease, box-shadow 0.2s ease, filter 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 6px 22px -4px rgba(220, 38, 38, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+            white-space: nowrap;
+        }
+
+        .btn-danger-roll:hover {
+            filter: brightness(1.08);
+            box-shadow: 0 8px 28px -4px rgba(239, 68, 68, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+        }
+
+        .btn-danger-roll:active {
+            transform: translateY(1px) scale(0.99);
+        }
+
         .btn-secondary-glow {
             background: linear-gradient(180deg, rgba(var(--accent-2-rgb), 0.18), rgba(var(--accent-rgb), 0.15));
             color: var(--accent-light);
@@ -583,9 +616,23 @@
             box-shadow: var(--inner-highlight), var(--shadow-card);
         }
 
+        .gacha-bar.curse-bar {
+            border-color: rgba(239, 68, 68, 0.25);
+            background:
+                radial-gradient(ellipse 65% 50% at 90% 0%, rgba(239, 68, 68, 0.09), transparent 70%),
+                var(--bg-surface);
+        }
+
         .gacha-row-top {
             display: grid;
             grid-template-columns: 1.15fr 1.45fr 0.65fr auto auto;
+            gap: 12px;
+            align-items: end;
+        }
+
+        .curse-roll-bar-grid {
+            display: grid;
+            grid-template-columns: 0.75fr auto 1.1fr 0.95fr auto;
             gap: 12px;
             align-items: end;
         }
@@ -606,10 +653,12 @@
         }
 
         @media (max-width: 1120px) {
-            .gacha-row-top {
+            .gacha-row-top,
+            .curse-roll-bar-grid {
                 grid-template-columns: 1fr 1fr;
             }
-            .gacha-row-top .roll-actions-pair {
+            .gacha-row-top .roll-actions-pair,
+            .curse-roll-bar-grid .curse-submit-wrap {
                 grid-column: 1 / -1;
             }
             .gacha-row-bottom {
@@ -622,7 +671,8 @@
 
         @media (max-width: 600px) {
             .gacha-row-top,
-            .gacha-row-bottom {
+            .gacha-row-bottom,
+            .curse-roll-bar-grid {
                 grid-template-columns: 1fr;
             }
             .roll-actions-pair {
@@ -692,6 +742,70 @@
             box-shadow: 0 0 10px rgba(234, 179, 8, 0.3);
         }
 
+        /* Подпереключатель внутри Проклятий */
+        .subnav-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .subtabs {
+            display: inline-flex;
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 4px;
+            gap: 4px;
+        }
+
+        .subtab-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            padding: 7px 14px;
+            border-radius: 7px;
+            font-size: 0.84rem;
+            font-weight: 650;
+            cursor: pointer;
+            transition: all 0.16s ease;
+        }
+
+        .subtab-btn:hover {
+            color: var(--text-main);
+        }
+
+        .subtab-btn.active {
+            background: rgba(239, 68, 68, 0.2);
+            color: #fca5a5;
+            border: 1px solid rgba(239, 68, 68, 0.38);
+        }
+
+        .curse-subview.hidden {
+            display: none;
+        }
+
+        .curse-catalog-toolbar {
+            background: var(--bg-surface);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            border-radius: var(--radius-lg);
+            padding: 16px 20px;
+            margin-bottom: 18px;
+            display: grid;
+            grid-template-columns: 2fr 1fr auto;
+            gap: 12px;
+            align-items: end;
+            box-shadow: var(--inner-highlight);
+        }
+
+        @media (max-width: 720px) {
+            .curse-catalog-toolbar {
+                grid-template-columns: 1fr;
+            }
+        }
+
         /* Сцена результатов */
         .stage-header {
             display: flex;
@@ -750,6 +864,13 @@
             box-shadow: var(--inner-highlight), var(--shadow-card);
         }
 
+        .roll-stage.curse-stage {
+            background:
+                radial-gradient(circle at 50% 0%, rgba(239, 68, 68, 0.11), transparent 65%),
+                var(--bg-surface);
+            border-color: rgba(239, 68, 68, 0.22);
+        }
+
         .roll-stage.has-items {
             justify-content: flex-start;
         }
@@ -778,6 +899,13 @@
             display: grid;
             place-items: center;
             color: var(--accent-light);
+        }
+
+        .empty-stage-icon.curse-icon {
+            background: rgba(239, 68, 68, 0.12);
+            border-color: rgba(239, 68, 68, 0.34);
+            color: #fca5a5;
+            font-size: 1.5rem;
         }
 
         .empty-stage-box h3 {
@@ -812,7 +940,7 @@
             }
         }
 
-        /* Карточка лота */
+        /* Карточка лота / проклятия */
         .lot-card {
             position: relative;
             overflow: hidden;
@@ -957,6 +1085,34 @@
             white-space: pre-wrap;
             flex-grow: 1;
             line-height: 1.6;
+        }
+
+        .curse-removal-box {
+            background: rgba(16, 185, 129, 0.08);
+            border: 1px solid rgba(16, 185, 129, 0.25);
+            border-left: 3px solid #10b981;
+            border-radius: 8px;
+            padding: 10px 12px;
+            font-size: 0.85rem;
+            color: #a7f3d0;
+            line-height: 1.5;
+        }
+
+        .curse-removal-box.is-irreversible {
+            background: rgba(239, 68, 68, 0.1);
+            border-color: rgba(239, 68, 68, 0.3);
+            border-left-color: #ef4444;
+            color: #fecaca;
+        }
+
+        .curse-removal-label {
+            display: block;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            opacity: 0.85;
+            margin-bottom: 3px;
         }
 
         /* Анимация 1: Печать Хаоса */
@@ -1289,7 +1445,8 @@
         .lot-card.is-decrypting .lot-title,
         .lot-card.is-decrypting .lot-id-tag,
         .lot-card.is-decrypting .lot-rarity-badge,
-        .lot-card.is-decrypting .lot-desc {
+        .lot-card.is-decrypting .lot-desc,
+        .lot-card.is-decrypting .curse-removal-text {
             font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
         }
 
@@ -1473,6 +1630,18 @@
             flex-wrap: wrap;
             gap: 9px;
             align-items: center;
+        }
+
+        .build-section-heading {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 26px 0 14px;
+            font-size: 0.92rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #fca5a5;
         }
 
         .build-empty {
@@ -2216,13 +2385,16 @@
         <div class="topbar-actions">
             <nav class="tabs" role="tablist">
                 <button type="button" class="tab-btn active" data-tab="gacha" role="tab" aria-selected="true">Симулятор</button>
+                <button type="button" class="tab-btn curse-tab" data-tab="curses" role="tab" aria-selected="false">
+                    💀 Проклятия <span class="tab-pill-count" id="curse-tab-badge">0</span>
+                </button>
                 <button type="button" class="tab-btn" data-tab="build" role="tab" aria-selected="false">
                     Сборка <span class="tab-pill-count" id="build-tab-badge">0</span>
                 </button>
                 <button type="button" class="tab-btn" data-tab="database" role="tab" aria-selected="false">
-                    База данных <span class="tab-pill-count" id="total-db-badge">0</span>
+                    База <span class="tab-pill-count" id="total-db-badge">0</span>
                 </button>
-                <button type="button" class="tab-btn" data-tab="submit" role="tab" aria-selected="false">Предложить лот</button>
+                <button type="button" class="tab-btn" data-tab="submit" role="tab" aria-selected="false">Предложить</button>
             </nav>
             <button type="button" class="btn-ghost" id="btn-toggle-sound" title="Включить/выключить звуковые эффекты">
                 <span id="sound-icon" aria-hidden="true">🔊</span>
@@ -2267,6 +2439,10 @@
             <div class="source-item">
                 <div class="form-group"><label for="path-familiars">Фамильяры</label><input type="text" id="path-familiars" value="familiar.txt"></div>
                 <span id="status-familiars" class="status-indicator status-loading">Ожидание...</span>
+            </div>
+            <div class="source-item">
+                <div class="form-group"><label for="path-curses">Проклятия</label><input type="text" id="path-curses" value="Curse.txt"></div>
+                <span id="status-curses" class="status-indicator status-loading">Ожидание...</span>
             </div>
         </div>
     </section>
@@ -2413,14 +2589,141 @@
         </section>
     </main>
 
-    <!-- ВКЛАДКА 2: СБОРКА ПЕРСОНАЖА -->
+    <!-- ВКЛАДКА 2: ПРОКЛЯТИЯ (ВТОРАЯ ГАЧА) -->
+    <section id="tab-curses" class="tab-content">
+        <div class="subnav-bar">
+            <div class="subtabs" role="tablist">
+                <button type="button" class="subtab-btn active" data-curse-view="roll">🎲 Рулетка проклятий</button>
+                <button type="button" class="subtab-btn" data-curse-view="catalog">📖 Каталог проклятий</button>
+            </div>
+            <span style="font-size: 0.82rem; color: var(--text-muted);">Полный случайный выбор по всей базе <code>Curse.txt</code></span>
+        </div>
+
+        <!-- Подвид 1: Крутка проклятий -->
+        <div id="curse-view-roll" class="curse-subview">
+            <section class="gacha-bar curse-bar">
+                <div class="curse-roll-bar-grid">
+                    <div class="form-group">
+                        <label for="curse-roll-count">Круток</label>
+                        <select id="curse-roll-count">
+                            <option value="1" selected>1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+                            <option value="7">7</option>
+                            <option value="8">8</option>
+                            <option value="9">9</option>
+                            <option value="10">10</option>
+                        </select>
+                    </div>
+
+                    <label class="checkbox-pill" title="Исключить повторы внутри одного мультиролла">
+                        <input type="checkbox" id="curse-roll-unique" checked>
+                        <span>Без дублей</span>
+                    </label>
+
+                    <div class="form-group">
+                        <label for="curse-anim-style">Анимация</label>
+                        <select id="curse-anim-style">
+                            <option value="portal">Печать Хаоса</option>
+                            <option value="cards">Переворот карт (3D)</option>
+                            <option value="roulette">Рулетка</option>
+                            <option value="decrypt">Дешифровка</option>
+                            <option value="none">Без анимации</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group" id="curse-speed-group">
+                        <label for="curse-anim-speed">Скорость</label>
+                        <select id="curse-anim-speed">
+                            <option value="0.5">0.5× (Медленно)</option>
+                            <option value="1" selected>1× (Обычно)</option>
+                            <option value="2">2× (Быстро)</option>
+                        </select>
+                    </div>
+
+                    <div class="curse-submit-wrap">
+                        <button type="button" class="btn-danger-roll" id="btn-roll-curse" style="width: 100%; height: 41px;">💀 Призвать проклятие</button>
+                    </div>
+                </div>
+            </section>
+
+            <div class="stage-header">
+                <div class="stage-header-left">
+                    <span class="stage-title" id="curse-stage-summary">Результат проклятий</span>
+                    <span class="anim-status-hint" id="curse-anim-status-hint">Клик по сцене во время анимации — мгновенный пропуск</span>
+                </div>
+                <div class="stage-header-actions">
+                    <button type="button" class="btn-copy" id="btn-skip-curse-anim" style="display: none;">Пропустить ⏭</button>
+                    <button type="button" class="btn-copy" id="btn-copy-all-curses" style="display: none;">Скопировать все</button>
+                </div>
+            </div>
+
+            <section class="roll-stage curse-stage" id="curse-stage" aria-live="polite">
+                <div class="empty-stage-box">
+                    <div class="empty-stage-icon curse-icon" aria-hidden="true">💀</div>
+                    <h3>Рулетка проклятий ждёт</h3>
+                    <p>Полный случайный выбор из всех проклятий без ограничений. Нажмите «Призвать проклятие», чтобы испытать судьбу.</p>
+                </div>
+            </section>
+
+            <section class="history-section">
+                <div class="history-header">
+                    <div class="history-title-wrap">
+                        <h3>История проклятий (<span id="curse-history-count" class="tabular">0</span>)</h3>
+                        <span class="history-hint">Нажмите на карточку для просмотра деталей и снятия</span>
+                    </div>
+                    <button type="button" class="btn-copy" id="btn-clear-curse-history">Очистить</button>
+                </div>
+                <div class="history-strip" id="curse-history-list">
+                    <div style="color: var(--text-muted); font-size: 0.85rem;">Пока пусто</div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Подвид 2: Каталог проклятий -->
+        <div id="curse-view-catalog" class="curse-subview hidden">
+            <div class="curse-catalog-toolbar">
+                <div class="form-group">
+                    <label for="curse-search">Поиск проклятия</label>
+                    <div class="input-clear-wrap">
+                        <input type="text" id="curse-search" placeholder="Название, #ID, описание или условие снятия...">
+                        <button type="button" class="btn-input-clear" data-clear="curse-search" title="Очистить" aria-label="Очистить поиск проклятий">×</button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="curse-filter-type">Тип снятия</label>
+                    <select id="curse-filter-type">
+                        <option value="all">Все проклятия</option>
+                        <option value="removable">Только снимаемые</option>
+                        <option value="irreversible">Только необратимые</option>
+                    </select>
+                </div>
+                <button type="button" class="btn-ghost" id="btn-reset-curse-filters" style="height: 41px;">Сбросить</button>
+            </div>
+
+            <div class="db-meta-bar">
+                <div>Найдено проклятий: <strong id="curse-catalog-counter" class="tabular" style="color: var(--text-main);">0</strong></div>
+            </div>
+
+            <div class="roll-grid" id="curse-catalog-grid"></div>
+        </div>
+    </section>
+
+    <!-- ВКЛАДКА 3: СБОРКА ПЕРСОНАЖА -->
     <section id="tab-build" class="tab-content">
         <div class="build-toolbar">
             <div class="build-toolbar-top">
                 <div class="build-stats">
                     <div class="build-stat-box">
-                        <span class="build-stat-label">Лотов в сборке</span>
+                        <span class="build-stat-label">Лотов</span>
                         <span class="build-stat-val" id="build-stat-count">0</span>
+                    </div>
+                    <div class="build-stat-box">
+                        <span class="build-stat-label">Проклятий</span>
+                        <span class="build-stat-val" id="build-stat-curses" style="color: #fca5a5;">0</span>
                     </div>
                     <div class="build-stat-box">
                         <span class="build-stat-label">Сумма рейтингов</span>
@@ -2446,14 +2749,14 @@
                 <div class="build-name-wrap">
                     <input type="text" id="build-char-name" class="build-name-input" maxlength="48" placeholder="Имя персонажа для PNG-карточки и экспорта...">
                 </div>
-                <span style="font-size: 0.8rem; color: var(--text-muted);">PNG-карточка оформляется в цветах активной темы</span>
+                <span style="font-size: 0.8rem; color: var(--text-muted);">Проклятия выводятся отдельным блоком и не портят средний рейтинг</span>
             </div>
         </div>
 
         <div id="build-grid-container"></div>
     </section>
 
-    <!-- ВКЛАДКА 3: БАЗА ДАННЫХ -->
+    <!-- ВКЛАДКА 4: БАЗА ДАННЫХ -->
     <section id="tab-database" class="tab-content">
         <div class="db-toolbar">
             <div class="db-row-top">
@@ -2563,7 +2866,7 @@
         </div>
     </section>
 
-    <!-- ВКЛАДКА 4: ПРЕДЛОЖИТЬ СВОЙ ЛОТ -->
+    <!-- ВКЛАДКА 5: ПРЕДЛОЖИТЬ СВОЙ ЛОТ -->
     <section id="tab-submit" class="tab-content">
         <div class="submit-card">
             <div class="submit-card-head">
@@ -2616,8 +2919,8 @@
     </section>
 </div>
 
-<!-- Модальное окно просмотра лота -->
-<div class="modal-backdrop hidden" id="lot-modal" role="dialog" aria-modal="true" aria-label="Просмотр лота">
+<!-- Модальное окно просмотра лота / проклятия -->
+<div class="modal-backdrop hidden" id="lot-modal" role="dialog" aria-modal="true" aria-label="Просмотр карточки">
     <div class="modal-dialog" id="lot-modal-content"></div>
 </div>
 
@@ -2642,8 +2945,10 @@
     const GOOGLE_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSdCCQ8FWcT1jVjwmoE47bgisxq8NzD_UGZk8ZD-uuEEEi4GVQ/viewform?usp=publish-editor';
 
     const HISTORY_STORAGE_KEY = 'chaos_gacha_history_v1';
+    const CURSE_HISTORY_STORAGE_KEY = 'chaos_gacha_curse_history_v1';
     const ANIM_PREFS_STORAGE_KEY = 'chaos_gacha_anim_prefs_v1';
     const BUILD_STORAGE_KEY = 'chaos_gacha_build_v1';
+    const BUILD_CURSES_STORAGE_KEY = 'chaos_gacha_build_curses_v1';
     const BUILD_NAME_STORAGE_KEY = 'chaos_gacha_build_name_v1';
     const SOUND_STORAGE_KEY = 'chaos_gacha_sound_v1';
     const PITY_STORAGE_KEY = 'chaos_gacha_pity_v1';
@@ -2726,20 +3031,25 @@
     ];
 
     const gachaDatabase = { abilities: [], items: [], traits: [], skills: [], familiars: [] };
-    const sourceStatusState = { abilities: 'loading', items: 'loading', traits: 'loading', skills: 'loading', familiars: 'loading' };
+    let curseDatabase = [];
+    const sourceStatusState = { abilities: 'loading', items: 'loading', traits: 'loading', skills: 'loading', familiars: 'loading', curses: 'loading' };
     const categoryOrder = ['abilities', 'items', 'traits', 'skills', 'familiars'];
 
     let currentTheme = 'blue';
     let currentRollResults = [];
+    let currentCurseResults = [];
     let lastRollConfig = { mode: 'standard', category: 'random', ticket: 'all_random', noDuplicates: true, oddsMode: 'uniform', catMode: 'equal' };
+    let lastCurseNoDuplicates = true;
     let rollHistory = [];
+    let curseHistory = [];
     let buildItems = [];
+    let buildCurses = [];
     let pityCount = 0;
     let soundEnabled = true;
     let dbCurrentPage = 1;
     let dbViewMode = 'grid';
     let toastTimer = null;
-    let activeRollSession = null;
+    const activeSessions = { gacha: null, curse: null };
 
     const categoriesMeta = {
         abilities: { name: 'Способность', icon: '🔮', file: 'ability.txt' },
@@ -2868,7 +3178,7 @@
     }
 
     /* =========================================================
-       ЗВУКОВОЙ ДВИЖОК (Web Audio API, без внешних файлов)
+       ЗВУКОВОЙ ДВИЖОК (Web Audio API)
        ========================================================= */
     const SoundFX = (() => {
         let ctx = null;
@@ -2916,6 +3226,10 @@
                 tone(220, 0.18, 'sine', 0.06, 0, 440);
                 tone(330, 0.18, 'triangle', 0.035, 0.05, 550);
             },
+            curseStart: () => {
+                tone(185, 0.24, 'sawtooth', 0.04, 0, 130);
+                tone(277, 0.2, 'triangle', 0.04, 0.04, 196);
+            },
             revealTier: rating => {
                 if (rating >= 8.0) {
                     [523.25, 659.25, 783.99, 987.77, 1174.66, 1567.98].forEach((f, idx) => {
@@ -2933,6 +3247,12 @@
                     tone(523.25, 0.13, 'sine', 0.05, 0);
                     tone(659.25, 0.14, 'sine', 0.045, 0.05);
                 }
+            },
+            revealCurse: irreversible => {
+                const notes = irreversible ? [293.66, 261.63, 207.65, 146.83] : [329.63, 293.66, 220.0];
+                notes.forEach((f, idx) => {
+                    tone(f, 0.28, idx === 0 ? 'triangle' : 'sawtooth', 0.05, idx * 0.075);
+                });
             }
         };
     })();
@@ -2971,6 +3291,17 @@
         return { label: 'Неизвестно', color: '#475569', rgb: '71, 85, 105', textColor: '#cbd5e1' };
     }
 
+    function getCurseVisualMeta(curse) {
+        if (curse && curse.irreversible) {
+            return { label: 'Необратимое', color: '#ef4444', rgb: '239, 68, 68', textColor: '#fca5a5' };
+        }
+        return { label: 'Снимаемое', color: '#f97316', rgb: '249, 115, 22', textColor: '#fdba74' };
+    }
+
+    function getItemVisualMeta(item) {
+        return item && item.isCurse ? getCurseVisualMeta(item) : getRarityMeta(item.rating);
+    }
+
     function applyRarityCssVars(el, meta) {
         el.style.setProperty('--rarity-color', meta.color);
         el.style.setProperty('--rarity-rgb', meta.rgb);
@@ -2988,6 +3319,11 @@
     }
 
     function formatLotForCopy(item) {
+        if (item.isCurse) {
+            const typeText = item.irreversible ? 'Необратимое проклятие' : 'Проклятие';
+            const rem = item.removal ? `\nСнятие: ${item.removal}` : '';
+            return `[${typeText}] #${item.id} ${item.name}\n${item.description || 'Описание отсутствует'}${rem}`;
+        }
         const meta = getRarityMeta(item.rating);
         const catMeta = categoriesMeta[item.categoryKey] || { name: 'Лот' };
         return `[${catMeta.name}] #${item.id} ${item.name}\nРанг: ${meta.label} (${Number(item.rating).toFixed(1)})\nОписание: ${item.description || 'Отсутствует'}`;
@@ -3015,12 +3351,14 @@
        СБОРКА ПЕРСОНАЖА + ГЕНЕРАТОР PNG (<canvas>)
        ========================================================= */
     function lotKey(item) {
-        return `${item.categoryKey}:${item.id}`;
+        return item.isCurse ? `curse:${item.id}` : `${item.categoryKey}:${item.id}`;
     }
 
     function isLotInBuild(item) {
         const key = lotKey(item);
-        return buildItems.some(b => lotKey(b) === key);
+        return item.isCurse
+            ? buildCurses.some(c => lotKey(c) === key)
+            : buildItems.some(b => lotKey(b) === key);
     }
 
     function getSortedBuildItems() {
@@ -3030,12 +3368,22 @@
         });
     }
 
+    function getSortedBuildCurses() {
+        return [...buildCurses].sort((a, b) => Number(a.id) - Number(b.id));
+    }
+
     function loadBuildFromStorage() {
         try {
             const raw = localStorage.getItem(BUILD_STORAGE_KEY);
             buildItems = raw ? JSON.parse(raw) : [];
         } catch (e) {
             buildItems = [];
+        }
+        try {
+            const rawCurses = localStorage.getItem(BUILD_CURSES_STORAGE_KEY);
+            buildCurses = rawCurses ? JSON.parse(rawCurses) : [];
+        } catch (e) {
+            buildCurses = [];
         }
         try {
             const savedName = localStorage.getItem(BUILD_NAME_STORAGE_KEY);
@@ -3047,12 +3395,14 @@
     function saveBuildToStorage() {
         try {
             localStorage.setItem(BUILD_STORAGE_KEY, JSON.stringify(buildItems));
+            localStorage.setItem(BUILD_CURSES_STORAGE_KEY, JSON.stringify(buildCurses));
         } catch (e) {}
     }
 
     function refreshAllPinButtons() {
         document.querySelectorAll('[data-pin-key]').forEach(btn => {
-            const pinned = buildItems.some(b => lotKey(b) === btn.dataset.pinKey);
+            const key = btn.dataset.pinKey;
+            const pinned = buildItems.some(b => lotKey(b) === key) || buildCurses.some(c => lotKey(c) === key);
             btn.classList.toggle('is-pinned', pinned);
             btn.textContent = pinned ? '📌 В сборке' : '📌';
             btn.title = pinned ? 'Убрать из сборки' : 'Добавить в сборку';
@@ -3061,12 +3411,13 @@
 
     function toggleLotInBuild(item) {
         const key = lotKey(item);
-        const idx = buildItems.findIndex(b => lotKey(b) === key);
+        const list = item.isCurse ? buildCurses : buildItems;
+        const idx = list.findIndex(b => lotKey(b) === key);
         if (idx !== -1) {
-            buildItems.splice(idx, 1);
+            list.splice(idx, 1);
             showToast(`Убрано из сборки: ${item.name}`);
         } else {
-            buildItems.push({ ...item });
+            list.push({ ...item });
             showToast(`Добавлено в сборку: ${item.name}`);
         }
         SoundFX.click();
@@ -3076,8 +3427,10 @@
     }
 
     function renderBuild() {
-        document.getElementById('build-tab-badge').textContent = buildItems.length;
+        const totalPinned = buildItems.length + buildCurses.length;
+        document.getElementById('build-tab-badge').textContent = totalPinned;
         document.getElementById('build-stat-count').textContent = buildItems.length;
+        document.getElementById('build-stat-curses').textContent = buildCurses.length;
 
         const sum = buildItems.reduce((acc, item) => acc + (parseFloat(item.rating) || 0), 0);
         const avg = buildItems.length > 0 ? sum / buildItems.length : 0;
@@ -3098,38 +3451,51 @@
         const container = document.getElementById('build-grid-container');
         container.innerHTML = '';
 
-        if (buildItems.length === 0) {
+        if (totalPinned === 0) {
             const empty = document.createElement('div');
             empty.className = 'build-empty';
-            empty.innerHTML = '<h3>Сборка пока пуста</h3><p>Нажмите «📌» на любом лоте в симуляторе, базе данных или истории роллов, чтобы закрепить его здесь.</p>';
+            empty.innerHTML = '<h3>Сборка пока пуста</h3><p>Нажмите «📌» на любом лоте или проклятии, чтобы закрепить их здесь.</p>';
             container.appendChild(empty);
             return;
         }
 
-        const sorted = getSortedBuildItems();
-        const grid = document.createElement('div');
-        grid.className = 'roll-grid';
+        if (buildItems.length > 0) {
+            const sorted = getSortedBuildItems();
+            const grid = document.createElement('div');
+            grid.className = 'roll-grid';
+            sorted.forEach((item, idx) => {
+                grid.appendChild(createRollCardElement(item, idx, true, { showReroll: false, showPin: true }));
+            });
+            container.appendChild(grid);
+        }
 
-        sorted.forEach((item, idx) => {
-            const card = createRollCardElement(item, idx, true, { showReroll: false, showPin: true });
-            grid.appendChild(card);
-        });
+        if (buildCurses.length > 0) {
+            const heading = document.createElement('div');
+            heading.className = 'build-section-heading';
+            heading.textContent = `💀 Активные проклятия (${buildCurses.length})`;
+            container.appendChild(heading);
 
-        container.appendChild(grid);
+            const curseGrid = document.createElement('div');
+            curseGrid.className = 'roll-grid';
+            getSortedBuildCurses().forEach((curse, idx) => {
+                curseGrid.appendChild(createCurseCardElement(curse, idx, true, { showReroll: false, showPin: true }));
+            });
+            container.appendChild(curseGrid);
+        }
     }
 
     function exportBuildFormatted() {
-        if (buildItems.length === 0) {
+        if (buildItems.length === 0 && buildCurses.length === 0) {
             showToast('Сборка пуста');
             return;
         }
         const charName = document.getElementById('build-char-name').value.trim();
         const title = charName ? `СБОРКА: ${charName.toUpperCase()}` : 'СБОРКА CHAOS GACHA';
         const sum = buildItems.reduce((a, b) => a + b.rating, 0);
-        const avg = sum / buildItems.length;
+        const avg = buildItems.length > 0 ? sum / buildItems.length : 0;
         const avgMeta = getRarityMeta(Math.max(0.1, avg));
 
-        const grouped = [];
+        const sections = [];
         categoryOrder.forEach(catKey => {
             const list = buildItems.filter(i => i.categoryKey === catKey);
             if (list.length === 0) return;
@@ -3138,23 +3504,41 @@
                 const meta = getRarityMeta(item.rating);
                 return `• #${item.id} ${item.name} — ${meta.label} (${item.rating.toFixed(1)})\n  ${item.description || 'Описание отсутствует'}`;
             });
-            grouped.push(`【${catMeta.icon} ${catMeta.name}】\n${sectionLines.join('\n')}`);
+            sections.push(`【${catMeta.icon} ${catMeta.name}】\n${sectionLines.join('\n')}`);
         });
 
-        const text = `=== ${title} ===\nЛотов: ${buildItems.length} | Сумма: ${sum.toFixed(1)} | Средний: ${avg.toFixed(1)} (${avgMeta.label})\n\n${grouped.join('\n\n')}`;
+        if (buildCurses.length > 0) {
+            const curseLines = getSortedBuildCurses().map(c => {
+                const tag = c.irreversible ? 'Необратимое' : 'Снимаемое';
+                const rem = c.removal ? `\n  Снятие: ${c.removal}` : '';
+                return `• #${c.id} [${c.name}] (${tag})\n  ${c.description || ''}${rem}`;
+            });
+            sections.push(`【💀 Активные проклятия】\n${curseLines.join('\n')}`);
+        }
+
+        const headerStats = buildItems.length > 0
+            ? `Лотов: ${buildItems.length} | Проклятий: ${buildCurses.length} | Сумма: ${sum.toFixed(1)} | Средний: ${avg.toFixed(1)} (${avgMeta.label})`
+            : `Проклятий: ${buildCurses.length}`;
+
+        const text = `=== ${title} ===\n${headerStats}\n\n${sections.join('\n\n')}`;
         copyTextWithFeedback(document.getElementById('btn-export-build'), text, 'Экспорт билда', '✓ Скопировано');
     }
 
     function exportBuildTxt() {
-        if (buildItems.length === 0) {
+        if (buildItems.length === 0 && buildCurses.length === 0) {
             showToast('Сборка пуста');
             return;
         }
-        const text = buildItems.map(item => {
+        const lines = [];
+        buildItems.forEach(item => {
             const file = (categoriesMeta[item.categoryKey] && categoriesMeta[item.categoryKey].file) || 'lot.txt';
-            return `[${file}] ${item.id}. ${item.name}, ${Number(item.rating).toFixed(1)} #${item.description || ''}`;
-        }).join('\n');
-        copyTextWithFeedback(document.getElementById('btn-export-build-txt'), text, 'Экспорт (.txt)', '✓ Скопировано');
+            lines.push(`[${file}] ${item.id}. ${item.name}, ${Number(item.rating).toFixed(1)} #${item.description || ''}`);
+        });
+        getSortedBuildCurses().forEach(c => {
+            const rem = c.removal ? ` |Снятие: ${c.removal}|` : '';
+            lines.push(`[Curse.txt] ${c.id}.[${c.name}] ${c.description || ''}${rem}`);
+        });
+        copyTextWithFeedback(document.getElementById('btn-export-build-txt'), lines.join('\n'), 'Экспорт (.txt)', '✓ Скопировано');
     }
 
     /* Утилиты рисования на <canvas> */
@@ -3246,18 +3630,30 @@
         ctx.font = '400 14.5px "Inter", "Segoe UI", system-ui, sans-serif';
         const descLines = wrapCanvasText(ctx, item.description || 'Описание отсутствует.', descTextW, 6);
 
+        let removalLines = [];
+        let removalBoxH = 0;
+        if (item.isCurse && item.removal) {
+            ctx.font = '400 13.5px "Inter", "Segoe UI", system-ui, sans-serif';
+            removalLines = wrapCanvasText(ctx, `Снятие: ${item.removal}`, descTextW, 4);
+            removalBoxH = Math.max(1, removalLines.length) * 18 + 16;
+        }
+
         const topRowH = 26;
         const titleH = titleLines.length * 25;
-        const meterH = 14;
+        const meterH = item.isCurse ? 0 : 14;
+        const meterGap = item.isCurse ? 0 : 10;
         const descBoxH = Math.max(1, descLines.length) * 20 + 20;
+        const removalGap = removalBoxH > 0 ? 10 : 0;
 
-        const totalH = pad + topRowH + 10 + titleH + 10 + meterH + 12 + descBoxH + pad;
-        return { titleLines, descLines, topRowH, titleH, meterH, descBoxH, totalH };
+        const totalH = pad + topRowH + 10 + titleH + meterGap + meterH + 12 + descBoxH + removalGap + removalBoxH + pad;
+        return { titleLines, descLines, removalLines, topRowH, titleH, meterH, descBoxH, removalBoxH, totalH };
     }
 
     function drawBuildItemCard(ctx, item, layout, x, y, w, h, theme) {
-        const meta = getRarityMeta(item.rating);
-        const catMeta = categoriesMeta[item.categoryKey] || { name: 'Лот', icon: '•' };
+        const meta = getItemVisualMeta(item);
+        const catMeta = item.isCurse
+            ? { name: 'Проклятие', icon: '💀' }
+            : (categoriesMeta[item.categoryKey] || { name: 'Лот', icon: '•' });
         const pad = 18;
 
         ctx.save();
@@ -3265,7 +3661,6 @@
         ctx.fillStyle = theme.bgCard;
         ctx.fill();
 
-        /* Внутреннее верхнее свечение редкости */
         ctx.clip();
         const topGlow = ctx.createRadialGradient(x + w / 2, y, 8, x + w / 2, y, w * 0.65);
         topGlow.addColorStop(0, `rgba(${meta.rgb}, 0.22)`);
@@ -3273,12 +3668,10 @@
         ctx.fillStyle = topGlow;
         ctx.fillRect(x, y, w, h * 0.65);
 
-        /* Цветная полоска сверху */
         ctx.fillStyle = meta.color;
         ctx.fillRect(x, y, w, 3);
         ctx.restore();
 
-        /* Тонкая рамка карточки */
         drawRoundedRectPath(ctx, x, y, w, h, 14);
         ctx.strokeStyle = `rgba(${meta.rgb}, 0.38)`;
         ctx.lineWidth = 1.2;
@@ -3286,15 +3679,13 @@
 
         let cy = y + pad;
 
-        /* Верхняя строка: категория + #ID слева, бейдж редкости справа */
         ctx.font = '700 12.5px "Inter", "Segoe UI", system-ui, sans-serif';
         ctx.fillStyle = '#8b9bb4';
         ctx.textBaseline = 'middle';
         const catStr = `${catMeta.icon} ${catMeta.name.toUpperCase()}  ·  #${item.id}`;
         ctx.fillText(catStr, x + pad, cy + 12);
 
-        const badgeStr = `${meta.label} · ${Number(item.rating).toFixed(1)}`;
-        ctx.font = '700 12.5px "Inter", "Segoe UI", system-ui, sans-serif';
+        const badgeStr = item.isCurse ? meta.label : `${meta.label} · ${Number(item.rating).toFixed(1)}`;
         const badgeW = ctx.measureText(badgeStr).width + 26;
         const badgeH = 24;
         const badgeX = x + w - pad - badgeW;
@@ -3317,28 +3708,31 @@
 
         cy += layout.topRowH + 10;
 
-        /* Название лота */
         ctx.font = '700 20px "Inter", "Segoe UI", system-ui, sans-serif';
         ctx.fillStyle = '#ffffff';
         ctx.textBaseline = 'top';
         layout.titleLines.forEach((line, i) => {
             ctx.fillText(line, x + pad, cy + i * 25);
         });
-        cy += layout.titleH + 10;
+        cy += layout.titleH;
 
-        /* 10-деленная шкала силы */
-        const filledPips = Math.max(1, Math.min(10, Math.round(item.rating)));
-        for (let p = 0; p < 10; p++) {
-            drawRoundedRectPath(ctx, x + pad + p * 10, cy + 2, 7, 10, 2);
-            ctx.fillStyle = p < filledPips ? meta.color : 'rgba(148, 163, 184, 0.18)';
-            ctx.fill();
+        if (!item.isCurse) {
+            cy += 10;
+            const filledPips = Math.max(1, Math.min(10, Math.round(item.rating)));
+            for (let p = 0; p < 10; p++) {
+                drawRoundedRectPath(ctx, x + pad + p * 10, cy + 2, 7, 10, 2);
+                ctx.fillStyle = p < filledPips ? meta.color : 'rgba(148, 163, 184, 0.18)';
+                ctx.fill();
+            }
+            cy += layout.meterH;
         }
-        cy += layout.meterH + 12;
 
-        /* Блок описания */
+        cy += 12;
+
         const descX = x + pad;
         const descW = w - pad * 2;
-        const descH = h - (cy - y) - pad;
+        const remBlockTotal = layout.removalBoxH > 0 ? layout.removalBoxH + 10 : 0;
+        const descH = h - (cy - y) - pad - remBlockTotal;
 
         drawRoundedRectPath(ctx, descX, cy, descW, descH, 9);
         ctx.fillStyle = 'rgba(4, 6, 12, 0.56)';
@@ -3360,21 +3754,78 @@
         layout.descLines.forEach((line, i) => {
             ctx.fillText(line, descX + 13, cy + 10 + i * 20);
         });
+
+        if (layout.removalBoxH > 0) {
+            const remY = cy + descH + 10;
+            const remColor = item.irreversible ? '#ef4444' : '#10b981';
+            const remRgb = item.irreversible ? '239, 68, 68' : '16, 185, 129';
+
+            drawRoundedRectPath(ctx, descX, remY, descW, layout.removalBoxH, 8);
+            ctx.fillStyle = `rgba(${remRgb}, 0.12)`;
+            ctx.fill();
+            ctx.strokeStyle = `rgba(${remRgb}, 0.35)`;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+
+            ctx.save();
+            drawRoundedRectPath(ctx, descX, remY, descW, layout.removalBoxH, 8);
+            ctx.clip();
+            ctx.fillStyle = remColor;
+            ctx.fillRect(descX, remY, 3, layout.removalBoxH);
+            ctx.restore();
+
+            ctx.font = '400 13.5px "Inter", "Segoe UI", system-ui, sans-serif';
+            ctx.fillStyle = item.irreversible ? '#fecaca' : '#a7f3d0';
+            layout.removalLines.forEach((line, i) => {
+                ctx.fillText(line, descX + 13, remY + 8 + i * 18);
+            });
+        }
+    }
+
+    function buildRowsForCanvas(mCtx, list, innerW, colW) {
+        const rows = [];
+        if (list.length === 1) {
+            const layout = measureBuildCard(mCtx, list[0], innerW);
+            rows.push({ items: [{ item: list[0], layout, w: innerW }], rowH: layout.totalH });
+        } else {
+            for (let i = 0; i < list.length; i += 2) {
+                if (i + 1 < list.length) {
+                    const leftLayout = measureBuildCard(mCtx, list[i], colW);
+                    const rightLayout = measureBuildCard(mCtx, list[i + 1], colW);
+                    const rowH = Math.max(leftLayout.totalH, rightLayout.totalH);
+                    rows.push({
+                        items: [
+                            { item: list[i], layout: leftLayout, w: colW },
+                            { item: list[i + 1], layout: rightLayout, w: colW }
+                        ],
+                        rowH
+                    });
+                } else {
+                    const fullLayout = measureBuildCard(mCtx, list[i], innerW);
+                    rows.push({
+                        items: [{ item: list[i], layout: fullLayout, w: innerW }],
+                        rowH: fullLayout.totalH
+                    });
+                }
+            }
+        }
+        return rows;
     }
 
     function exportBuildPng() {
-        if (buildItems.length === 0) {
-            showToast('Сначала добавьте лоты в сборку');
+        if (buildItems.length === 0 && buildCurses.length === 0) {
+            showToast('Сначала добавьте лоты или проклятия в сборку');
             return;
         }
 
         const theme = THEME_OPTIONS.find(t => t.id === currentTheme) || THEME_OPTIONS[0];
-        const sorted = getSortedBuildItems();
+        const sortedLots = getSortedBuildItems();
+        const sortedCurses = getSortedBuildCurses();
         const rawCharName = document.getElementById('build-char-name').value.trim();
         const displayTitle = rawCharName || 'Сборка Хаоса';
 
-        const sum = sorted.reduce((acc, item) => acc + (parseFloat(item.rating) || 0), 0);
-        const avg = sum / sorted.length;
+        const sum = sortedLots.reduce((acc, item) => acc + (parseFloat(item.rating) || 0), 0);
+        const avg = sortedLots.length > 0 ? sum / sortedLots.length : 0;
         const avgMeta = getRarityMeta(Math.max(0.1, avg));
 
         const W = 1080;
@@ -3386,46 +3837,30 @@
         const measureCanvas = document.createElement('canvas');
         const mCtx = measureCanvas.getContext('2d');
 
-        /* Вычисляем раскладку строк карточек */
-        const rows = [];
-        if (sorted.length === 1) {
-            const layout = measureBuildCard(mCtx, sorted[0], innerW);
-            rows.push({ items: [{ item: sorted[0], layout, w: innerW }], rowH: layout.totalH });
-        } else {
-            for (let i = 0; i < sorted.length; i += 2) {
-                if (i + 1 < sorted.length) {
-                    const leftLayout = measureBuildCard(mCtx, sorted[i], colW);
-                    const rightLayout = measureBuildCard(mCtx, sorted[i + 1], colW);
-                    const rowH = Math.max(leftLayout.totalH, rightLayout.totalH);
-                    rows.push({
-                        items: [
-                            { item: sorted[i], layout: leftLayout, w: colW },
-                            { item: sorted[i + 1], layout: rightLayout, w: colW }
-                        ],
-                        rowH
-                    });
-                } else {
-                    const fullLayout = measureBuildCard(mCtx, sorted[i], innerW);
-                    rows.push({
-                        items: [{ item: sorted[i], layout: fullLayout, w: innerW }],
-                        rowH: fullLayout.totalH
-                    });
-                }
-            }
-        }
+        const lotRows = sortedLots.length > 0 ? buildRowsForCanvas(mCtx, sortedLots, innerW, colW) : [];
+        const curseRows = sortedCurses.length > 0 ? buildRowsForCanvas(mCtx, sortedCurses, innerW, colW) : [];
+
+        const lotsH = lotRows.length > 0
+            ? lotRows.reduce((a, r) => a + r.rowH, 0) + Math.max(0, lotRows.length - 1) * gap
+            : 0;
+        const curseSectionHeaderH = (sortedLots.length > 0 && sortedCurses.length > 0) ? 48 : (sortedCurses.length > 0 ? 36 : 0);
+        const cursesH = curseRows.length > 0
+            ? curseRows.reduce((a, r) => a + r.rowH, 0) + Math.max(0, curseRows.length - 1) * gap
+            : 0;
 
         const headerH = 114;
         const statsBarH = 54;
-        const cardsTotalH = rows.reduce((acc, r) => acc + r.rowH, 0) + Math.max(0, rows.length - 1) * gap;
         const footerH = 58;
-        const H = Math.min(8000, 36 + headerH + 16 + statsBarH + 24 + cardsTotalH + 24 + footerH);
+        const H = Math.min(
+            8000,
+            36 + headerH + 16 + statsBarH + 24 + lotsH + curseSectionHeaderH + cursesH + 24 + footerH
+        );
 
         const canvas = document.createElement('canvas');
         canvas.width = W;
         canvas.height = H;
         const ctx = canvas.getContext('2d');
 
-        /* 1. Фон и атмосфера темы */
         ctx.fillStyle = theme.bgMain;
         ctx.fillRect(0, 0, W, H);
 
@@ -3436,12 +3871,11 @@
         ctx.fillRect(0, 0, W, H);
 
         const g2 = ctx.createRadialGradient(W * 0.88, H * 0.85, 20, W * 0.88, H * 0.85, W * 0.65);
-        g2.addColorStop(0, theme.glow2);
+        g2.addColorStop(0, sortedCurses.length > 0 ? 'rgba(239, 68, 68, 0.14)' : theme.glow2);
         g2.addColorStop(1, 'rgba(0,0,0,0)');
         ctx.fillStyle = g2;
         ctx.fillRect(0, 0, W, H);
 
-        /* Лёгкая сетка на фоне */
         ctx.strokeStyle = 'rgba(148, 163, 184, 0.035)';
         ctx.lineWidth = 1;
         for (let gx = 0; gx < W; gx += 36) {
@@ -3457,16 +3891,13 @@
             ctx.stroke();
         }
 
-        /* Внешняя рамка постера */
         drawRoundedRectPath(ctx, 16, 16, W - 32, H - 32, 20);
         ctx.strokeStyle = `rgba(${theme.accentRgb}, 0.28)`;
         ctx.lineWidth = 1.5;
         ctx.stroke();
 
-        /* 2. Шапка постера */
         let cursorY = 44;
 
-        /* Эмблема */
         const embSize = 58;
         drawRoundedRectPath(ctx, padX, cursorY, embSize, embSize, 14);
         ctx.fillStyle = `rgba(${theme.accentRgb}, 0.18)`;
@@ -3496,7 +3927,6 @@
         ctx.fillStyle = theme.accent2;
         ctx.fill();
 
-        /* Название персонажа и бейдж издания */
         const titleX = padX + embSize + 18;
         ctx.font = '700 32px "Inter", "Segoe UI", system-ui, sans-serif';
         ctx.fillStyle = '#ffffff';
@@ -3524,7 +3954,6 @@
 
         cursorY += 82;
 
-        /* Разделитель */
         const divGrad = ctx.createLinearGradient(padX, 0, W - padX, 0);
         divGrad.addColorStop(0, 'rgba(0,0,0,0)');
         divGrad.addColorStop(0.5, `rgba(${theme.accentRgb}, 0.65)`);
@@ -3534,7 +3963,6 @@
 
         cursorY += 22;
 
-        /* 3. Полоса статистики */
         drawRoundedRectPath(ctx, padX, cursorY, innerW, statsBarH, 12);
         ctx.fillStyle = theme.bg;
         ctx.fill();
@@ -3550,32 +3978,40 @@
         ctx.fillText('ЛОТОВ:', padX + 20, statCenterY);
         ctx.font = '700 18px "Inter", "Segoe UI", system-ui, sans-serif';
         ctx.fillStyle = '#ffffff';
-        ctx.fillText(String(sorted.length), padX + 82, statCenterY);
+        ctx.fillText(String(sortedLots.length), padX + 80, statCenterY);
 
         ctx.font = '700 13px "Inter", "Segoe UI", system-ui, sans-serif';
         ctx.fillStyle = '#7c8ea8';
-        ctx.fillText('СУММА РЕЙТИНГОВ:', padX + 170, statCenterY);
+        ctx.fillText('ПРОКЛЯТИЙ:', padX + 145, statCenterY);
         ctx.font = '700 18px "Inter", "Segoe UI", system-ui, sans-serif';
-        ctx.fillStyle = '#ffffff';
-        ctx.fillText(sum.toFixed(1), padX + 332, statCenterY);
+        ctx.fillStyle = sortedCurses.length > 0 ? '#fca5a5' : '#ffffff';
+        ctx.fillText(String(sortedCurses.length), padX + 245, statCenterY);
 
-        const avgText = `СРЕДНИЙ: ${avg.toFixed(1)} · ${avgMeta.label}`;
-        ctx.font = '700 14px "Inter", "Segoe UI", system-ui, sans-serif';
-        const avgPillW = ctx.measureText(avgText).width + 30;
-        const avgPillX = W - padX - avgPillW - 14;
-        drawRoundedRectPath(ctx, avgPillX, cursorY + 11, avgPillW, 32, 999);
-        ctx.fillStyle = `rgba(${avgMeta.rgb}, 0.18)`;
-        ctx.fill();
-        ctx.strokeStyle = `rgba(${avgMeta.rgb}, 0.5)`;
-        ctx.lineWidth = 1;
-        ctx.stroke();
-        ctx.fillStyle = avgMeta.textColor;
-        ctx.fillText(avgText, avgPillX + 15, statCenterY);
+        if (sortedLots.length > 0) {
+            ctx.font = '700 13px "Inter", "Segoe UI", system-ui, sans-serif';
+            ctx.fillStyle = '#7c8ea8';
+            ctx.fillText('СУММА:', padX + 310, statCenterY);
+            ctx.font = '700 18px "Inter", "Segoe UI", system-ui, sans-serif';
+            ctx.fillStyle = '#ffffff';
+            ctx.fillText(sum.toFixed(1), padX + 378, statCenterY);
+
+            const avgText = `СРЕДНИЙ: ${avg.toFixed(1)} · ${avgMeta.label}`;
+            ctx.font = '700 14px "Inter", "Segoe UI", system-ui, sans-serif';
+            const avgPillW = ctx.measureText(avgText).width + 30;
+            const avgPillX = W - padX - avgPillW - 14;
+            drawRoundedRectPath(ctx, avgPillX, cursorY + 11, avgPillW, 32, 999);
+            ctx.fillStyle = `rgba(${avgMeta.rgb}, 0.18)`;
+            ctx.fill();
+            ctx.strokeStyle = `rgba(${avgMeta.rgb}, 0.5)`;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+            ctx.fillStyle = avgMeta.textColor;
+            ctx.fillText(avgText, avgPillX + 15, statCenterY);
+        }
 
         cursorY += statsBarH + 24;
 
-        /* 4. Карточки лотов */
-        for (const row of rows) {
+        for (const row of lotRows) {
             if (cursorY + row.rowH > H - footerH) break;
             row.items.forEach((entry, colIdx) => {
                 const cardX = padX + colIdx * (colW + gap);
@@ -3584,7 +4020,24 @@
             cursorY += row.rowH + gap;
         }
 
-        /* 5. Подвал */
+        if (curseRows.length > 0 && cursorY < H - footerH - 40) {
+            if (lotRows.length > 0) cursorY += 6;
+            ctx.font = '700 15px "Inter", "Segoe UI", system-ui, sans-serif';
+            ctx.fillStyle = '#fca5a5';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(`💀 АКТИВНЫЕ ПРОКЛЯТИЯ (${sortedCurses.length})`, padX, cursorY + 12);
+            cursorY += 36;
+
+            for (const row of curseRows) {
+                if (cursorY + row.rowH > H - footerH) break;
+                row.items.forEach((entry, colIdx) => {
+                    const cardX = padX + colIdx * (colW + gap);
+                    drawBuildItemCard(ctx, entry.item, entry.layout, cardX, cursorY, entry.w, row.rowH, theme);
+                });
+                cursorY += row.rowH + gap;
+            }
+        }
+
         const footerY = H - 36;
         ctx.font = '600 13px "Inter", "Segoe UI", system-ui, sans-serif';
         ctx.fillStyle = '#64748b';
@@ -3595,7 +4048,6 @@
         const dateW = ctx.measureText(dateStr).width;
         ctx.fillText(dateStr, W - padX - dateW, footerY);
 
-        /* Скачивание файла */
         const safeSlug = (rawCharName || 'chaos-gacha-build')
             .toLowerCase()
             .replace(/[^a-zа-яё0-9_-]+/gi, '-')
@@ -3634,8 +4086,10 @@
        НАСТРОЙКИ АНИМАЦИЙ, ШАНСОВ И ГАРАНТА
        ========================================================= */
     function loadAnimPrefs() {
-        const styleEl = document.getElementById('roll-anim-style');
-        const speedEl = document.getElementById('roll-anim-speed');
+        const gachaStyle = document.getElementById('roll-anim-style');
+        const gachaSpeed = document.getElementById('roll-anim-speed');
+        const curseStyle = document.getElementById('curse-anim-style');
+        const curseSpeed = document.getElementById('curse-anim-speed');
         const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
         let saved = null;
@@ -3644,46 +4098,68 @@
             saved = raw ? JSON.parse(raw) : null;
         } catch (e) {}
 
+        let styleVal = prefersReduced ? 'none' : 'portal';
+        let speedVal = '1';
+
         if (saved && typeof saved === 'object') {
-            if (['portal', 'cards', 'roulette', 'decrypt', 'none'].includes(saved.style)) {
-                styleEl.value = saved.style;
-            }
-            if (['0.5', '1', '2'].includes(String(saved.speed))) {
-                speedEl.value = String(saved.speed);
-            }
-        } else if (prefersReduced) {
-            styleEl.value = 'none';
+            if (['portal', 'cards', 'roulette', 'decrypt', 'none'].includes(saved.style)) styleVal = saved.style;
+            if (['0.5', '1', '2'].includes(String(saved.speed))) speedVal = String(saved.speed);
         }
+
+        gachaStyle.value = styleVal;
+        curseStyle.value = styleVal;
+        gachaSpeed.value = speedVal;
+        curseSpeed.value = speedVal;
 
         syncAnimControlsUI();
     }
 
-    function saveAnimPrefs() {
+    function saveAnimPrefs(styleVal, speedVal) {
         try {
             localStorage.setItem(ANIM_PREFS_STORAGE_KEY, JSON.stringify({
-                style: document.getElementById('roll-anim-style').value,
-                speed: document.getElementById('roll-anim-speed').value
+                style: styleVal,
+                speed: speedVal
             }));
         } catch (e) {}
     }
 
-    function syncAnimControlsUI() {
-        const style = document.getElementById('roll-anim-style').value;
-        const speedEl = document.getElementById('roll-anim-speed');
-        const speedGroup = document.getElementById('anim-speed-group');
-        const speedVal = parseFloat(speedEl.value) || 1;
+    function syncAnimControlsUI(source = 'gacha') {
+        const gachaStyle = document.getElementById('roll-anim-style');
+        const gachaSpeed = document.getElementById('roll-anim-speed');
+        const curseStyle = document.getElementById('curse-anim-style');
+        const curseSpeed = document.getElementById('curse-anim-speed');
+
+        if (source === 'curse') {
+            gachaStyle.value = curseStyle.value;
+            gachaSpeed.value = curseSpeed.value;
+        } else {
+            curseStyle.value = gachaStyle.value;
+            curseSpeed.value = gachaSpeed.value;
+        }
+
+        const style = gachaStyle.value;
+        const speedVal = parseFloat(gachaSpeed.value) || 1;
         const isNone = style === 'none';
 
-        speedEl.disabled = isNone;
-        speedGroup.classList.toggle('is-disabled', isNone);
+        gachaSpeed.disabled = isNone;
+        curseSpeed.disabled = isNone;
+        document.getElementById('anim-speed-group').classList.toggle('is-disabled', isNone);
+        document.getElementById('curse-speed-group').classList.toggle('is-disabled', isNone);
         document.documentElement.style.setProperty('--anim-mult', String(1 / speedVal));
 
-        if (!activeRollSession) {
+        if (!activeSessions.gacha) {
             const hint = document.getElementById('anim-status-hint');
             hint.classList.remove('is-rolling');
             hint.textContent = isNone
                 ? 'Мгновенный вывод без анимации'
                 : 'Клик по сцене во время анимации — пропуск';
+        }
+        if (!activeSessions.curse) {
+            const cHint = document.getElementById('curse-anim-status-hint');
+            cHint.classList.remove('is-rolling');
+            cHint.textContent = isNone
+                ? 'Мгновенный вывод без анимации'
+                : 'Клик по сцене во время анимации — мгновенный пропуск';
         }
     }
 
@@ -3732,7 +4208,7 @@
     }
 
     /* =========================================================
-       ИСТОРИЯ И МОДАЛЬНОЕ ОКНО ПРОСМОТРА
+       ИСТОРИИ (ОБЫЧНАЯ И ПРОКЛЯТИЯ) + МОДАЛКА ПРОСМОТРА
        ========================================================= */
     function loadHistoryFromStorage() {
         try {
@@ -3741,12 +4217,25 @@
         } catch (e) {
             rollHistory = [];
         }
+        try {
+            const rawC = localStorage.getItem(CURSE_HISTORY_STORAGE_KEY);
+            curseHistory = rawC ? JSON.parse(rawC) : [];
+        } catch (e) {
+            curseHistory = [];
+        }
         renderHistory();
+        renderCurseHistory();
     }
 
     function saveHistoryToStorage() {
         try {
             localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(rollHistory.slice(0, 100)));
+        } catch (e) {}
+    }
+
+    function saveCurseHistoryToStorage() {
+        try {
+            localStorage.setItem(CURSE_HISTORY_STORAGE_KEY, JSON.stringify(curseHistory.slice(0, 100)));
         } catch (e) {}
     }
 
@@ -3757,6 +4246,15 @@
         });
         saveHistoryToStorage();
         renderHistory();
+    }
+
+    function pushCurseHistoryBatch(curses) {
+        curses.forEach(c => {
+            curseHistory.unshift(c);
+            if (curseHistory.length > 100) curseHistory.pop();
+        });
+        saveCurseHistoryToStorage();
+        renderCurseHistory();
     }
 
     function renderHistory() {
@@ -3810,16 +4308,64 @@
         });
     }
 
+    function renderCurseHistory() {
+        const list = document.getElementById('curse-history-list');
+        document.getElementById('curse-history-count').textContent = curseHistory.length;
+        list.innerHTML = '';
+
+        if (curseHistory.length === 0) {
+            const empty = document.createElement('div');
+            empty.style.cssText = 'color: var(--text-muted); font-size: 0.85rem;';
+            empty.textContent = 'Пока пусто';
+            list.appendChild(empty);
+            return;
+        }
+
+        curseHistory.forEach(curse => {
+            const meta = getCurseVisualMeta(curse);
+
+            const chip = document.createElement('button');
+            chip.type = 'button';
+            chip.className = 'history-chip';
+            chip.title = 'Нажмите для просмотра проклятия';
+            applyRarityCssVars(chip, meta);
+
+            chip.addEventListener('click', () => {
+                SoundFX.click();
+                openLotModal(curse);
+            });
+
+            const title = document.createElement('div');
+            title.className = 'history-chip-title';
+            title.textContent = `💀 ${curse.name}`;
+
+            const sub = document.createElement('div');
+            sub.className = 'history-chip-meta';
+
+            const left = document.createElement('span');
+            left.className = 'tabular';
+            left.textContent = `#${curse.id}`;
+
+            const right = document.createElement('span');
+            right.style.color = meta.textColor;
+            right.style.fontWeight = '700';
+            right.textContent = meta.label;
+
+            sub.append(left, right);
+            chip.append(title, sub);
+            list.appendChild(chip);
+        });
+    }
+
     function openLotModal(item) {
         const backdrop = document.getElementById('lot-modal');
         const content = document.getElementById('lot-modal-content');
         content.innerHTML = '';
 
-        const card = createRollCardElement(item, 0, true, {
-            showReroll: false,
-            showPin: true,
-            showCloseModal: true
-        });
+        const card = item.isCurse
+            ? createCurseCardElement(item, 0, true, { showReroll: false, showPin: true, showCloseModal: true })
+            : createRollCardElement(item, 0, true, { showReroll: false, showPin: true, showCloseModal: true });
+
         content.appendChild(card);
         backdrop.classList.remove('hidden');
     }
@@ -3829,7 +4375,7 @@
     }
 
     /* =========================================================
-       СОЗДАНИЕ КАРТОЧКИ ЛОТА
+       СОЗДАНИЕ КАРТОЧЕК (ОБЫЧНЫЙ ЛОТ И ПРОКЛЯТИЕ)
        ========================================================= */
     function createRollCardElement(item, index, skipRevealAnim = false, options = {}) {
         const {
@@ -3947,8 +4493,128 @@
         return card;
     }
 
+    function createCurseCardElement(curse, index, skipRevealAnim = false, options = {}) {
+        const {
+            showReroll = true,
+            showPin = true,
+            showCloseModal = false
+        } = options;
+
+        const meta = getCurseVisualMeta(curse);
+
+        const card = document.createElement('article');
+        card.className = 'lot-card';
+        if (curse.irreversible) card.classList.add('tier-high');
+        if (skipRevealAnim) card.classList.add('no-reveal-anim');
+        if (!skipRevealAnim) {
+            card.style.animationDelay = `${Math.min(index * 45, 360)}ms`;
+        }
+        applyRarityCssVars(card, meta);
+
+        const top = document.createElement('div');
+        top.className = 'lot-top';
+
+        const cat = document.createElement('div');
+        cat.className = 'lot-category';
+        const catLabel = document.createElement('span');
+        catLabel.textContent = '💀 Проклятие';
+        const idTag = document.createElement('span');
+        idTag.className = 'lot-id-tag tabular';
+        idTag.textContent = `#${curse.id}`;
+        cat.append(catLabel, idTag);
+
+        const actions = document.createElement('div');
+        actions.className = 'card-actions-group';
+
+        if (showReroll) {
+            const rerollBtn = document.createElement('button');
+            rerollBtn.type = 'button';
+            rerollBtn.className = 'btn-card-action';
+            rerollBtn.title = 'Перекрутить только это проклятие';
+            rerollBtn.textContent = '🔄';
+            rerollBtn.addEventListener('click', e => {
+                e.stopPropagation();
+                rerollSingleCurseSlot(index, card);
+            });
+            actions.appendChild(rerollBtn);
+        }
+
+        if (showPin) {
+            const pinned = isLotInBuild(curse);
+            const pinBtn = document.createElement('button');
+            pinBtn.type = 'button';
+            pinBtn.className = `btn-card-action ${pinned ? 'is-pinned' : ''}`;
+            pinBtn.dataset.pinKey = lotKey(curse);
+            pinBtn.title = pinned ? 'Убрать из сборки' : 'Добавить в сборку';
+            pinBtn.textContent = pinned ? '📌 В сборке' : '📌';
+            pinBtn.addEventListener('click', e => {
+                e.stopPropagation();
+                toggleLotInBuild(curse);
+            });
+            actions.appendChild(pinBtn);
+        }
+
+        const copyBtn = document.createElement('button');
+        copyBtn.type = 'button';
+        copyBtn.className = 'btn-copy';
+        copyBtn.textContent = 'Копировать';
+        copyBtn.addEventListener('click', e => {
+            e.stopPropagation();
+            copyTextWithFeedback(copyBtn, formatLotForCopy(curse), 'Копировать', '✓ Скопировано');
+        });
+        actions.appendChild(copyBtn);
+
+        if (showCloseModal) {
+            const closeBtn = document.createElement('button');
+            closeBtn.type = 'button';
+            closeBtn.className = 'btn-card-action';
+            closeBtn.title = 'Закрыть';
+            closeBtn.textContent = '✕';
+            closeBtn.addEventListener('click', closeLotModal);
+            actions.appendChild(closeBtn);
+        }
+
+        top.append(cat, actions);
+
+        const title = document.createElement('div');
+        title.className = 'lot-title';
+        title.textContent = curse.name;
+
+        const badgeRow = document.createElement('div');
+        badgeRow.className = 'lot-badge-row';
+
+        const badge = document.createElement('span');
+        badge.className = 'lot-rarity-badge';
+        badge.textContent = curse.irreversible ? '⛓️ Необратимое' : '🌿 Снимаемое';
+        badgeRow.appendChild(badge);
+
+        const desc = document.createElement('div');
+        desc.className = 'lot-desc';
+        desc.textContent = curse.description || 'Описание отсутствует.';
+
+        card.append(top, title, badgeRow, desc);
+
+        if (curse.removal) {
+            const removalBox = document.createElement('div');
+            removalBox.className = `curse-removal-box ${curse.irreversible ? 'is-irreversible' : ''}`;
+
+            const remLabel = document.createElement('span');
+            remLabel.className = 'curse-removal-label';
+            remLabel.textContent = curse.irreversible ? 'Условие снятия (необратимо)' : 'Условие снятия';
+
+            const remText = document.createElement('span');
+            remText.className = 'curse-removal-text';
+            remText.textContent = curse.removal;
+
+            removalBox.append(remLabel, remText);
+            card.appendChild(removalBox);
+        }
+
+        return card;
+    }
+
     /* =========================================================
-       ЗАГРУЗКА И ПАРСИНГ .txt БАЗ
+       ПАРСИНГ И ЗАГРУЗКА БАЗ (.txt + Curse.txt)
        ========================================================= */
     function parseChaosFile(text) {
         const items = [];
@@ -3981,6 +4647,48 @@
         return items;
     }
 
+    function parseCurseFile(text) {
+        const curses = [];
+        if (!text) return curses;
+        const normalized = text.replace(/\r\n?/g, '\n');
+        const rawBlocks = normalized.split(/(?=\n\d+\.\s*\[)|(?=^\d+\.\s*\[)/m);
+
+        for (let block of rawBlocks) {
+            block = block.trim();
+            if (!block) continue;
+
+            const match = block.match(/^(\d+)\.\s*\[([^\]]+)\]([\s\S]*)$/);
+            if (!match) continue;
+
+            const parsedId = parseInt(match[1], 10);
+            const name = match[2].trim();
+            let body = match[3].trim();
+
+            /* На случай если в файле остались старые теги |Тяжесть ...| */
+            body = body.replace(/\|Тяжесть[^|]*\|/gi, '').trim();
+
+            let removal = '';
+            const remMatch = body.match(/\|Снятие:\s*([\s\S]*?)\|/i);
+            if (remMatch) {
+                removal = remMatch[1].trim();
+                body = body.replace(remMatch[0], '').trim();
+            }
+
+            const irreversible = /^(отсутствует|нет|невозможно)\b/i.test(removal) || /необратим/i.test(removal);
+
+            curses.push({
+                id: isNaN(parsedId) ? match[1] : parsedId,
+                name,
+                description: body,
+                removal,
+                irreversible,
+                isCurse: true,
+                categoryKey: 'curses'
+            });
+        }
+        return curses;
+    }
+
     function updateGlobalSourceIndicators() {
         const states = Object.values(sourceStatusState);
         const dot = document.getElementById('global-source-dot');
@@ -3993,6 +4701,7 @@
 
         const totalItems = Object.values(gachaDatabase).reduce((sum, list) => sum + list.length, 0);
         document.getElementById('total-db-badge').textContent = totalItems;
+        document.getElementById('curse-tab-badge').textContent = curseDatabase.length;
     }
 
     async function loadDatabaseFile(catKey, filename) {
@@ -4007,14 +4716,20 @@
             const response = await fetch(`${cleanName}?t=${Date.now()}`, { cache: 'no-store' });
             if (!response.ok) throw new Error();
             const text = await response.text();
-            gachaDatabase[catKey] = parseChaosFile(text);
+            if (catKey === 'curses') {
+                curseDatabase = parseCurseFile(text);
+                statusEl.textContent = `ОК (${curseDatabase.length})`;
+            } else {
+                gachaDatabase[catKey] = parseChaosFile(text);
+                statusEl.textContent = `ОК (${gachaDatabase[catKey].length})`;
+            }
             statusEl.className = 'status-indicator status-success';
-            statusEl.textContent = `ОК (${gachaDatabase[catKey].length})`;
             sourceStatusState[catKey] = 'ok';
         } catch (e) {
             statusEl.className = 'status-indicator status-error';
             statusEl.textContent = 'Ошибка 404';
-            gachaDatabase[catKey] = [];
+            if (catKey === 'curses') curseDatabase = [];
+            else gachaDatabase[catKey] = [];
             sourceStatusState[catKey] = 'error';
         }
         updateGlobalSourceIndicators();
@@ -4026,11 +4741,15 @@
             loadDatabaseFile('items', document.getElementById('path-items').value),
             loadDatabaseFile('traits', document.getElementById('path-traits').value),
             loadDatabaseFile('skills', document.getElementById('path-skills').value),
-            loadDatabaseFile('familiars', document.getElementById('path-familiars').value)
+            loadDatabaseFile('familiars', document.getElementById('path-familiars').value),
+            loadDatabaseFile('curses', document.getElementById('path-curses').value)
         ]);
         syncSuggestedLotId();
         if (document.getElementById('tab-database').classList.contains('active')) {
             applyFilters();
+        }
+        if (document.getElementById('tab-curses').classList.contains('active')) {
+            renderCurseCatalog();
         }
     }
 
@@ -4107,26 +4826,26 @@
     }
 
     /* =========================================================
-       ОРКЕСТРАТОР АНИМАЦИЙ И РОЛЛЫ
+       ОБЩИЙ ОРКЕСТРАТОР АНИМАЦИЙ (ДЛЯ ОБЕИХ ГАЧ)
        ========================================================= */
-    function createRollSession(rolledItems, speedMult, summaryLabel) {
+    function createRollSession(stageCfg, rolledItems, speedMult, summaryLabel) {
         const timers = new Set();
         const intervals = new Set();
         const rafs = new Set();
-        const stage = document.getElementById('roll-stage');
-        const skipBtn = document.getElementById('btn-skip-anim');
-        const hintEl = document.getElementById('anim-status-hint');
+        const { sessionKey, stageEl, summaryEl, skipBtnEl, hintEl, isCurse } = stageCfg;
 
         let cancelled = false;
         let finished = false;
         let onSkipCallback = null;
 
         const setRollingUI = active => {
-            stage.classList.toggle('is-animating', active);
-            skipBtn.style.display = active ? 'inline-flex' : 'none';
+            stageEl.classList.toggle('is-animating', active);
+            skipBtnEl.style.display = active ? 'inline-flex' : 'none';
             if (active) {
                 hintEl.classList.add('is-rolling');
-                hintEl.textContent = 'Идёт призыв · нажмите на сцену для пропуска';
+                hintEl.textContent = isCurse
+                    ? 'Проклятие сгущается · нажмите на сцену для пропуска'
+                    : 'Идёт призыв · нажмите на сцену для пропуска';
             } else {
                 syncAnimControlsUI();
             }
@@ -4139,7 +4858,7 @@
             intervals.clear();
             rafs.forEach(id => cancelAnimationFrame(id));
             rafs.clear();
-            stage.removeEventListener('click', handleStageClick);
+            stageEl.removeEventListener('click', handleStageClick);
         };
 
         const handleStageClick = () => {
@@ -4184,9 +4903,9 @@
                 if (cancelled || finished) return;
                 finished = true;
                 cleanupTimers();
-                activeRollSession = null;
+                activeSessions[sessionKey] = null;
                 setRollingUI(false);
-                finalizeRollDisplay(rolledItems, renderCards, summaryLabel);
+                finalizeStageDisplay(stageCfg, rolledItems, renderCards, summaryLabel);
             },
             skip: () => {
                 if (cancelled || finished) return;
@@ -4202,56 +4921,68 @@
                 if (cancelled || finished) return;
                 cancelled = true;
                 cleanupTimers();
-                activeRollSession = null;
+                activeSessions[sessionKey] = null;
                 setRollingUI(false);
             }
         };
 
-        stage.addEventListener('click', handleStageClick);
+        stageEl.addEventListener('click', handleStageClick);
         setRollingUI(true);
         return session;
     }
 
-    function getHighestRarityItem(items) {
+    function getShowcaseItem(items, isCurse) {
+        if (isCurse) {
+            return items.find(c => c.irreversible) || items[0];
+        }
         return items.reduce((best, cur) => (cur.rating > best.rating ? cur : best), items[0]);
     }
 
-    function finalizeRollDisplay(rolledItems, renderCards = true, customSummary = null) {
-        const stage = document.getElementById('roll-stage');
-        const copyAllBtn = document.getElementById('btn-copy-all');
-        const stageSummary = document.getElementById('stage-summary');
+    function finalizeStageDisplay(stageCfg, rolledItems, renderCards = true, customSummary = null) {
+        const { stageEl, summaryEl, copyAllBtnEl, isCurse, renderCard } = stageCfg;
 
         if (renderCards) {
-            stage.innerHTML = '';
-            stage.classList.add('has-items');
+            stageEl.innerHTML = '';
+            stageEl.classList.add('has-items');
             const grid = document.createElement('div');
             grid.className = `roll-grid ${rolledItems.length === 1 ? 'single-mode' : ''}`;
             rolledItems.forEach((item, idx) => {
-                grid.appendChild(createRollCardElement(item, idx));
+                grid.appendChild(renderCard(item, idx, false));
             });
-            stage.appendChild(grid);
+            stageEl.appendChild(grid);
         }
 
-        currentRollResults = rolledItems;
-        pushHistoryBatch(rolledItems);
+        if (isCurse) {
+            currentCurseResults = rolledItems;
+            pushCurseHistoryBatch(rolledItems);
+            const hasIrrev = rolledItems.some(c => c.irreversible);
+            SoundFX.revealCurse(hasIrrev);
+            summaryEl.textContent = customSummary || `Выпало проклятий: ${rolledItems.length}`;
+        } else {
+            currentRollResults = rolledItems;
+            pushHistoryBatch(rolledItems);
+            const maxItem = getShowcaseItem(rolledItems, false);
+            if (maxItem) SoundFX.revealTier(maxItem.rating);
+            summaryEl.textContent = customSummary || `Выпало лотов: ${rolledItems.length}`;
+        }
 
-        const maxItem = getHighestRarityItem(rolledItems);
-        if (maxItem) SoundFX.revealTier(maxItem.rating);
-
-        stageSummary.textContent = customSummary || `Выпало лотов: ${rolledItems.length}`;
-        copyAllBtn.style.display = rolledItems.length > 1 ? 'inline-flex' : 'none';
+        copyAllBtnEl.style.display = rolledItems.length > 1 ? 'inline-flex' : 'none';
     }
 
-    async function runPortalAnimation(session, rolledItems, speedMult) {
-        const stage = document.getElementById('roll-stage');
-        const maxItem = getHighestRarityItem(rolledItems);
-        const maxMeta = getRarityMeta(maxItem.rating);
+    async function runPortalAnimation(session, stageCfg, rolledItems, speedMult) {
+        const { stageEl, isCurse } = stageCfg;
+        const showcase = getShowcaseItem(rolledItems, isCurse);
+        const maxMeta = getItemVisualMeta(showcase);
 
-        stage.classList.remove('has-items');
-        stage.innerHTML = '';
+        stageEl.classList.remove('has-items');
+        stageEl.innerHTML = '';
 
         const portal = document.createElement('div');
         portal.className = 'portal-stage';
+        if (isCurse) {
+            portal.style.setProperty('--portal-color', '#ef4444');
+            portal.style.setProperty('--portal-rgb', '239, 68, 68');
+        }
 
         const core = document.createElement('div');
         core.className = 'portal-core';
@@ -4261,22 +4992,22 @@
         caption.className = 'portal-caption';
         const title = document.createElement('div');
         title.className = 'portal-title';
-        title.textContent = 'Призыв Хаоса...';
+        title.textContent = isCurse ? 'Проклятая печать...' : 'Призыв Хаоса...';
         const sub = document.createElement('div');
         sub.className = 'portal-sub';
-        sub.textContent = 'Концентрация потока';
+        sub.textContent = isCurse ? 'Сгущение проклятия' : 'Концентрация потока';
         caption.append(title, sub);
 
         portal.append(core, caption);
-        stage.appendChild(portal);
-        SoundFX.rollStart();
+        stageEl.appendChild(portal);
+        if (isCurse) SoundFX.curseStart(); else SoundFX.rollStart();
 
         if (!(await session.wait(420))) return;
 
         portal.style.setProperty('--portal-color', maxMeta.color);
         portal.style.setProperty('--portal-rgb', maxMeta.rgb);
         portal.classList.add('is-surging');
-        title.textContent = `Резонанс: ${maxMeta.label}!`;
+        title.textContent = isCurse ? `${maxMeta.label}!` : `Резонанс: ${maxMeta.label}!`;
         title.style.color = maxMeta.textColor;
         sub.textContent = 'Раскрытие печати...';
         SoundFX.flip();
@@ -4287,21 +5018,21 @@
         const flash = document.createElement('div');
         flash.className = 'portal-flash';
         flash.style.setProperty('--portal-rgb', maxMeta.rgb);
-        stage.appendChild(flash);
+        stageEl.appendChild(flash);
         setTimeout(() => flash.remove(), Math.round(520 * speedMult));
     }
 
-    async function runCardsFlipAnimation(session, rolledItems) {
-        const stage = document.getElementById('roll-stage');
-        stage.classList.add('has-items');
-        stage.innerHTML = '';
+    async function runCardsFlipAnimation(session, stageCfg, rolledItems) {
+        const { stageEl, isCurse, renderCard } = stageCfg;
+        stageEl.classList.add('has-items');
+        stageEl.innerHTML = '';
 
         const grid = document.createElement('div');
         grid.className = `roll-grid ${rolledItems.length === 1 ? 'single-mode' : ''}`;
         const slots = [];
 
         rolledItems.forEach((item, idx) => {
-            const meta = getRarityMeta(item.rating);
+            const meta = getItemVisualMeta(item);
             const slot = document.createElement('div');
             slot.className = 'flip-card-slot';
             slot.style.animationDelay = `${Math.min(idx * 40, 280)}ms`;
@@ -4312,13 +5043,10 @@
 
             const back = document.createElement('div');
             back.className = 'flip-card-back';
-            back.innerHTML = `
-                <div class="flip-back-emblem" aria-hidden="true">
-                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M12 2L15.8 8.2L22 12L15.8 15.8L12 22L8.2 15.8L2 12L8.2 8.2Z"/>
-                    </svg>
-                </div>
-            `;
+            back.innerHTML = isCurse
+                ? '<div class="flip-back-emblem" aria-hidden="true" style="font-size:1.5rem;">💀</div>'
+                : `<div class="flip-back-emblem" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L15.8 8.2L22 12L15.8 15.8L12 22L8.2 15.8L2 12L8.2 8.2Z"/></svg></div>`;
+
             const backLabel = document.createElement('div');
             backLabel.className = 'flip-back-label';
             backLabel.textContent = meta.label;
@@ -4326,7 +5054,7 @@
 
             const front = document.createElement('div');
             front.className = 'flip-card-front';
-            front.appendChild(createRollCardElement(item, idx, true));
+            front.appendChild(renderCard(item, idx, true));
 
             inner.append(back, front);
             slot.appendChild(inner);
@@ -4334,8 +5062,8 @@
             slots.push(slot);
         });
 
-        stage.appendChild(grid);
-        SoundFX.rollStart();
+        stageEl.appendChild(grid);
+        if (isCurse) SoundFX.curseStart(); else SoundFX.rollStart();
 
         session.setOnSkip(() => {
             slots.forEach(s => s.classList.add('flipped'));
@@ -4358,14 +5086,14 @@
         session.complete(false);
     }
 
-    async function runRouletteAnimation(session, rolledItems, pool, speedMult) {
-        const stage = document.getElementById('roll-stage');
-        const winnerItem = getHighestRarityItem(rolledItems);
+    async function runRouletteAnimation(session, stageCfg, rolledItems, pool, speedMult) {
+        const { stageEl, isCurse } = stageCfg;
+        const winnerItem = getShowcaseItem(rolledItems, isCurse);
         const totalTiles = 35;
         const winnerIndex = 28;
 
-        stage.classList.remove('has-items');
-        stage.innerHTML = '';
+        stageEl.classList.remove('has-items');
+        stageEl.innerHTML = '';
 
         const wrapper = document.createElement('div');
         wrapper.className = 'roulette-wrapper';
@@ -4373,9 +5101,9 @@
         const header = document.createElement('div');
         header.className = 'roulette-header';
         const leftText = document.createElement('span');
-        leftText.textContent = rolledItems.length > 1
-            ? `Прокрутка ленты · фокус на лучшем лоте из ${rolledItems.length}`
-            : 'Прокрутка ленты Хаоса...';
+        leftText.textContent = isCurse
+            ? (rolledItems.length > 1 ? `Рулетка проклятий · ${rolledItems.length} шт.` : 'Прокрутка рулетки проклятий...')
+            : (rolledItems.length > 1 ? `Прокрутка ленты · фокус на лучшем лоте из ${rolledItems.length}` : 'Прокрутка ленты Хаоса...');
         const rightText = document.createElement('span');
         rightText.textContent = 'Клик — пропустить';
         header.append(leftText, rightText);
@@ -4396,8 +5124,10 @@
                 ? winnerItem
                 : pool[Math.floor(Math.random() * pool.length)];
 
-            const meta = getRarityMeta(tileItem.rating);
-            const catMeta = categoriesMeta[tileItem.categoryKey] || { name: 'Лот', icon: '•' };
+            const meta = getItemVisualMeta(tileItem);
+            const catMeta = tileItem.isCurse
+                ? { name: 'Проклятие', icon: '💀' }
+                : (categoriesMeta[tileItem.categoryKey] || { name: 'Лот', icon: '•' });
 
             const tile = document.createElement('div');
             tile.className = 'roulette-tile';
@@ -4405,7 +5135,7 @@
 
             const tCat = document.createElement('div');
             tCat.className = 'roulette-tile-cat';
-            tCat.textContent = `${catMeta.icon} ${catMeta.name}`;
+            tCat.textContent = `${catMeta.icon} ${catMeta.name} · #${tileItem.id}`;
 
             const tName = document.createElement('div');
             tName.className = 'roulette-tile-name';
@@ -4413,20 +5143,18 @@
 
             const tRate = document.createElement('div');
             tRate.className = 'roulette-tile-rate';
-            tRate.textContent = `${meta.label} · ${tileItem.rating.toFixed(1)}`;
+            tRate.textContent = tileItem.isCurse ? meta.label : `${meta.label} · ${tileItem.rating.toFixed(1)}`;
 
             tile.append(tCat, tName, tRate);
             track.appendChild(tile);
 
-            if (i === winnerIndex) {
-                winnerTileEl = tile;
-            }
+            if (i === winnerIndex) winnerTileEl = tile;
         }
 
         viewport.append(pointer, track);
         wrapper.append(header, viewport);
-        stage.appendChild(wrapper);
-        SoundFX.rollStart();
+        stageEl.appendChild(wrapper);
+        if (isCurse) SoundFX.curseStart(); else SoundFX.rollStart();
 
         [90, 180, 290, 420, 580, 770, 1000, 1280, 1620, 2020].forEach(ms => {
             session.scheduleSound(ms, () => SoundFX.tick());
@@ -4450,7 +5178,7 @@
         if (!(await session.wait(2550))) return;
 
         if (winnerTileEl) winnerTileEl.classList.add('winner-landed');
-        const winnerMeta = getRarityMeta(winnerItem.rating);
+        const winnerMeta = getItemVisualMeta(winnerItem);
         leftText.textContent = `Остановка: ${winnerItem.name} (${winnerMeta.label})`;
         leftText.style.color = winnerMeta.textColor;
         leftText.style.fontWeight = '700';
@@ -4459,10 +5187,10 @@
         session.complete(true);
     }
 
-    async function runDecryptAnimation(session, rolledItems, speedMult) {
-        const stage = document.getElementById('roll-stage');
-        stage.classList.add('has-items');
-        stage.innerHTML = '';
+    async function runDecryptAnimation(session, stageCfg, rolledItems, speedMult) {
+        const { stageEl, isCurse, renderCard } = stageCfg;
+        stageEl.classList.add('has-items');
+        stageEl.innerHTML = '';
 
         const grid = document.createElement('div');
         grid.className = `roll-grid ${rolledItems.length === 1 ? 'single-mode' : ''}`;
@@ -4486,24 +5214,26 @@
         const targets = [];
 
         rolledItems.forEach((item, idx) => {
-            const card = createRollCardElement(item, idx, false);
+            const card = renderCard(item, idx, false);
             card.classList.add('is-decrypting');
 
             const titleEl = card.querySelector('.lot-title');
             const badgeEl = card.querySelector('.lot-rarity-badge');
             const idEl = card.querySelector('.lot-id-tag');
             const descEl = card.querySelector('.lot-desc');
+            const remEl = card.querySelector('.curse-removal-text');
 
             const origTitle = titleEl.textContent;
             const origBadge = badgeEl.textContent;
             const origId = idEl.textContent;
             const origDesc = descEl.textContent;
+            const origRem = remEl ? remEl.textContent : '';
             const descPreviewLen = Math.min(origDesc.length, 88);
 
             targets.push({
                 card,
-                titleEl, badgeEl, idEl, descEl,
-                origTitle, origBadge, origId, origDesc,
+                titleEl, badgeEl, idEl, descEl, remEl,
+                origTitle, origBadge, origId, origDesc, origRem,
                 descPreviewLen,
                 locked: false
             });
@@ -4511,8 +5241,8 @@
             grid.appendChild(card);
         });
 
-        stage.appendChild(grid);
-        SoundFX.rollStart();
+        stageEl.appendChild(grid);
+        if (isCurse) SoundFX.curseStart(); else SoundFX.rollStart();
 
         const restoreAll = () => {
             targets.forEach(t => {
@@ -4521,6 +5251,7 @@
                 t.badgeEl.textContent = t.origBadge;
                 t.idEl.textContent = t.origId;
                 t.descEl.textContent = t.origDesc;
+                if (t.remEl) t.remEl.textContent = t.origRem;
             });
         };
 
@@ -4552,12 +5283,14 @@
                     t.badgeEl.textContent = t.origBadge;
                     t.idEl.textContent = t.origId;
                     t.descEl.textContent = t.origDesc;
+                    if (t.remEl) t.remEl.textContent = t.origRem;
                     SoundFX.flip();
                 } else {
                     t.titleEl.textContent = scrambleText(t.origTitle, cardProgress);
                     t.badgeEl.textContent = scrambleText(t.origBadge, cardProgress * 0.7);
                     t.idEl.textContent = `#${Math.floor(10 + Math.random() * 989)}`;
                     t.descEl.textContent = scrambleText(t.origDesc.slice(0, t.descPreviewLen), cardProgress * 0.4);
+                    if (t.remEl) t.remEl.textContent = scrambleText(t.origRem.slice(0, 60), cardProgress * 0.35);
                 }
             });
 
@@ -4568,37 +5301,64 @@
         }, 45);
     }
 
-    function launchAnimatedRoll(rolledItems, animPool, summaryLabel) {
-        const animStyle = document.getElementById('roll-anim-style').value;
-        const animSpeed = parseFloat(document.getElementById('roll-anim-speed').value) || 1;
-        const speedMult = 1 / animSpeed;
+    function launchAnimatedSession(stageCfg, rolledItems, animPool, animStyle, animSpeed, summaryLabel) {
+        const speedMult = 1 / (parseFloat(animSpeed) || 1);
 
         if (animStyle === 'none') {
-            finalizeRollDisplay(rolledItems, true, summaryLabel);
+            finalizeStageDisplay(stageCfg, rolledItems, true, summaryLabel);
             return;
         }
 
-        document.getElementById('btn-copy-all').style.display = 'none';
-        document.getElementById('stage-summary').textContent = 'Призыв Хаоса...';
+        stageCfg.copyAllBtnEl.style.display = 'none';
+        stageCfg.summaryEl.textContent = stageCfg.isCurse ? 'Проклятие сгущается...' : 'Призыв Хаоса...';
 
-        const session = createRollSession(rolledItems, speedMult, summaryLabel);
-        activeRollSession = session;
+        const session = createRollSession(stageCfg, rolledItems, speedMult, summaryLabel);
+        activeSessions[stageCfg.sessionKey] = session;
 
         if (animStyle === 'portal') {
-            runPortalAnimation(session, rolledItems, speedMult);
+            runPortalAnimation(session, stageCfg, rolledItems, speedMult);
         } else if (animStyle === 'cards') {
-            runCardsFlipAnimation(session, rolledItems);
+            runCardsFlipAnimation(session, stageCfg, rolledItems);
         } else if (animStyle === 'roulette') {
-            runRouletteAnimation(session, rolledItems, animPool, speedMult);
+            runRouletteAnimation(session, stageCfg, rolledItems, animPool, speedMult);
         } else if (animStyle === 'decrypt') {
-            runDecryptAnimation(session, rolledItems, speedMult);
+            runDecryptAnimation(session, stageCfg, rolledItems, speedMult);
         } else {
             session.complete(true);
         }
     }
 
+    function getGachaStageCfg() {
+        return {
+            sessionKey: 'gacha',
+            stageEl: document.getElementById('roll-stage'),
+            summaryEl: document.getElementById('stage-summary'),
+            skipBtnEl: document.getElementById('btn-skip-anim'),
+            copyAllBtnEl: document.getElementById('btn-copy-all'),
+            hintEl: document.getElementById('anim-status-hint'),
+            isCurse: false,
+            renderCard: (item, idx, skipAnim) => createRollCardElement(item, idx, skipAnim)
+        };
+    }
+
+    function getCurseStageCfg() {
+        return {
+            sessionKey: 'curse',
+            stageEl: document.getElementById('curse-stage'),
+            summaryEl: document.getElementById('curse-stage-summary'),
+            skipBtnEl: document.getElementById('btn-skip-curse-anim'),
+            copyAllBtnEl: document.getElementById('btn-copy-all-curses'),
+            hintEl: document.getElementById('curse-anim-status-hint'),
+            isCurse: true,
+            renderCard: (item, idx, skipAnim) => createCurseCardElement(item, idx, skipAnim)
+        };
+    }
+
+    /* =========================================================
+       ОСНОВНАЯ ГАЧА + ПРОКЛЯТИЯ
+       ========================================================= */
     function performRoll() {
-        if (activeRollSession) activeRollSession.cancel();
+        if (activeSessions.gacha) activeSessions.gacha.cancel();
 
         const chosenCategory = document.getElementById('roll-category').value;
         const chosenTicket = document.getElementById('roll-ticket').value;
@@ -4635,7 +5395,7 @@
         }
 
         const rolledItems = [];
-        let workingPools = {};
+        const workingPools = {};
         categoryOrder.forEach(c => { workingPools[c] = [...categoryPools[c]]; });
         let workingAll = [...allPool];
 
@@ -4665,11 +5425,18 @@
             }
         }
 
-        launchAnimatedRoll(rolledItems, allPool, `Выпало лотов: ${rolledItems.length}`);
+        launchAnimatedSession(
+            getGachaStageCfg(),
+            rolledItems,
+            allPool,
+            document.getElementById('roll-anim-style').value,
+            document.getElementById('roll-anim-speed').value,
+            `Выпало лотов: ${rolledItems.length}`
+        );
     }
 
     function performFullBuildRoll() {
-        if (activeRollSession) activeRollSession.cancel();
+        if (activeSessions.gacha) activeSessions.gacha.cancel();
 
         const chosenTicket = document.getElementById('roll-ticket').value;
         const noDuplicates = document.getElementById('roll-unique').checked;
@@ -4707,15 +5474,18 @@
             return;
         }
 
-        launchAnimatedRoll(
+        launchAnimatedSession(
+            getGachaStageCfg(),
             rolledItems,
             combinedPool,
+            document.getElementById('roll-anim-style').value,
+            document.getElementById('roll-anim-speed').value,
             `Полный билд: ${rolledItems.length} из ${categoryOrder.length} категорий`
         );
     }
 
     function rerollSingleSlot(slotIndex, oldCardEl) {
-        if (activeRollSession) return;
+        if (activeSessions.gacha) return;
         const currentItem = currentRollResults[slotIndex];
         if (!currentItem) return;
 
@@ -4736,12 +5506,8 @@
             ? allCandidates.filter(x => !existingKeys.has(lotKey(x)))
             : allCandidates.filter(x => lotKey(x) !== lotKey(currentItem));
 
-        if (filtered.length === 0) {
-            filtered = allCandidates.filter(x => lotKey(x) !== lotKey(currentItem));
-        }
-        if (filtered.length === 0) {
-            filtered = allCandidates;
-        }
+        if (filtered.length === 0) filtered = allCandidates.filter(x => lotKey(x) !== lotKey(currentItem));
+        if (filtered.length === 0) filtered = allCandidates;
         if (filtered.length === 0) {
             showToast('Нет других лотов в этом диапазоне');
             return;
@@ -4772,576 +5538,3 @@
         newCard.style.animationDelay = '0ms';
         oldCardEl.replaceWith(newCard);
     }
-
-    /* =========================================================
-       БАЗА ДАННЫХ
-       ========================================================= */
-    function roundRating(val) {
-        return Math.round(val * 10) / 10;
-    }
-
-    function getCurrentRatingRange() {
-        const minVal = roundRating(parseFloat(document.getElementById('rating-min-slider').value) || 0.1);
-        const maxVal = roundRating(parseFloat(document.getElementById('rating-max-slider').value) || 10.0);
-        return [minVal, maxVal];
-    }
-
-    function updateRatingVisuals(minVal, maxVal, syncSelect = true) {
-        const minSlider = document.getElementById('rating-min-slider');
-        const maxSlider = document.getElementById('rating-max-slider');
-        const minInput = document.getElementById('rating-min-input');
-        const maxInput = document.getElementById('rating-max-input');
-        const fill = document.getElementById('range-track-fill');
-
-        const minPercent = ((minVal - 0.1) / 9.9) * 100;
-        const maxPercent = ((maxVal - 0.1) / 9.9) * 100;
-
-        const minMeta = getRarityMeta(minVal);
-        const maxMeta = getRarityMeta(maxVal);
-
-        fill.style.left = `${minPercent}%`;
-        fill.style.width = `${Math.max(0, maxPercent - minPercent)}%`;
-        fill.style.background = `linear-gradient(90deg, ${minMeta.color}, ${maxMeta.color})`;
-
-        minInput.style.color = minMeta.textColor;
-        maxInput.style.color = maxMeta.textColor;
-
-        if (minVal === maxVal) {
-            minSlider.style.zIndex = minVal > 5 ? '4' : '3';
-            maxSlider.style.zIndex = minVal > 5 ? '3' : '4';
-        }
-
-        if (syncSelect) {
-            const raritySelect = document.getElementById('filter-rarity-class');
-            const matchedKey = Object.keys(rarityRanges).find(
-                key => rarityRanges[key][0] === minVal && rarityRanges[key][1] === maxVal
-            );
-            raritySelect.value = matchedKey || 'custom';
-        }
-    }
-
-    function setRatingRange(minVal, maxVal, syncSelect = true) {
-        const min = roundRating(Math.min(10.0, Math.max(0.1, minVal)));
-        const max = roundRating(Math.min(10.0, Math.max(min, maxVal)));
-
-        document.getElementById('rating-min-slider').value = min.toFixed(1);
-        document.getElementById('rating-max-slider').value = max.toFixed(1);
-        document.getElementById('rating-min-input').value = min.toFixed(1);
-        document.getElementById('rating-max-input').value = max.toFixed(1);
-
-        updateRatingVisuals(min, max, syncSelect);
-    }
-
-    function updateClearButtons() {
-        document.querySelectorAll('.btn-input-clear').forEach(btn => {
-            const target = document.getElementById(btn.dataset.clear);
-            btn.classList.toggle('visible', Boolean(target && target.value.length > 0));
-        });
-    }
-
-    function resetPageAndApply() {
-        dbCurrentPage = 1;
-        applyFilters();
-    }
-
-    function applyFilters() {
-        const nameQuery = document.getElementById('search-name').value.toLowerCase().trim();
-        const descQuery = document.getElementById('search-desc').value.toLowerCase().trim();
-        const catFilter = document.getElementById('filter-category').value;
-        const [minRating, maxRating] = getCurrentRatingRange();
-        const sortBy = document.getElementById('filter-sort').value;
-        const limitVal = document.getElementById('filter-limit').value;
-
-        let combinedData = [];
-        Object.keys(gachaDatabase).forEach(cat => {
-            if (catFilter === 'all' || catFilter === cat) {
-                gachaDatabase[cat].forEach(item => combinedData.push({ ...item, categoryKey: cat }));
-            }
-        });
-
-        if (nameQuery) {
-            if (nameQuery.startsWith('#')) {
-                const idQuery = nameQuery.slice(1).trim();
-                if (idQuery) {
-                    combinedData = combinedData.filter(item => String(item.id) === idQuery);
-                }
-            } else {
-                combinedData = combinedData.filter(item =>
-                    item.name.toLowerCase().includes(nameQuery)
-                );
-            }
-        }
-
-        if (descQuery) {
-            combinedData = combinedData.filter(item =>
-                item.description && item.description.toLowerCase().includes(descQuery)
-            );
-        }
-
-        combinedData = combinedData.filter(item =>
-            item.rating >= minRating && item.rating <= maxRating
-        );
-
-        if (sortBy === 'num-asc') combinedData.sort((a, b) => a.id - b.id);
-        else if (sortBy === 'rate-desc') combinedData.sort((a, b) => b.rating - a.rating);
-        else if (sortBy === 'rate-asc') combinedData.sort((a, b) => a.rating - b.rating);
-
-        const totalFound = combinedData.length;
-        document.getElementById('db-counter').textContent = totalFound;
-
-        let displayData = combinedData;
-        const limitNoteEl = document.getElementById('db-limit-note');
-        const paginationEl = document.getElementById('db-pagination');
-
-        if (limitVal !== 'all') {
-            const limit = parseInt(limitVal, 10);
-            const totalPages = Math.ceil(totalFound / limit) || 1;
-            if (dbCurrentPage > totalPages) dbCurrentPage = totalPages;
-            if (dbCurrentPage < 1) dbCurrentPage = 1;
-
-            const startIndex = (dbCurrentPage - 1) * limit;
-            displayData = combinedData.slice(startIndex, startIndex + limit);
-
-            if (totalFound > limit) {
-                limitNoteEl.textContent = `(показаны ${startIndex + 1}–${Math.min(startIndex + limit, totalFound)})`;
-                paginationEl.style.display = 'flex';
-                document.getElementById('db-page-info').textContent = `Страница ${dbCurrentPage} из ${totalPages}`;
-                document.getElementById('btn-page-prev').disabled = dbCurrentPage === 1;
-                document.getElementById('btn-page-next').disabled = dbCurrentPage === totalPages;
-            } else {
-                limitNoteEl.textContent = '';
-                paginationEl.style.display = 'none';
-            }
-        } else {
-            limitNoteEl.textContent = '';
-            paginationEl.style.display = 'none';
-        }
-
-        const grid = document.getElementById('db-results-grid');
-        grid.className = `db-grid ${dbViewMode === 'list' ? 'list-view' : ''}`;
-        grid.innerHTML = '';
-
-        if (displayData.length === 0) {
-            const empty = document.createElement('div');
-            empty.className = 'placeholder-text';
-            empty.style.cssText = 'grid-column: 1 / -1; padding: 36px 0;';
-            empty.textContent = 'Лоты по заданным фильтрам не найдены.';
-            grid.appendChild(empty);
-            return;
-        }
-
-        displayData.forEach(item => {
-            const meta = getRarityMeta(item.rating);
-            const catMeta = categoriesMeta[item.categoryKey];
-
-            const card = document.createElement('article');
-            card.className = 'db-card';
-            applyRarityCssVars(card, meta);
-
-            const header = document.createElement('div');
-            header.className = 'db-card-header';
-
-            const title = document.createElement('span');
-            title.className = 'db-card-title';
-            title.textContent = item.name;
-
-            const num = document.createElement('span');
-            num.className = 'db-card-num tabular';
-            num.textContent = `#${item.id}`;
-
-            header.append(title, num);
-
-            const metaRow = document.createElement('div');
-            metaRow.className = 'db-card-meta';
-
-            const leftMeta = document.createElement('div');
-            leftMeta.className = 'db-card-meta-left';
-
-            const catSpan = document.createElement('span');
-            catSpan.textContent = `${catMeta.icon} ${catMeta.name}`;
-
-            const rankBadge = document.createElement('span');
-            rankBadge.className = 'lot-rarity-badge';
-            rankBadge.textContent = `${meta.label} · ${item.rating.toFixed(1)}`;
-
-            leftMeta.append(catSpan, rankBadge);
-
-            const actionsWrap = document.createElement('div');
-            actionsWrap.className = 'db-card-actions card-actions-group';
-
-            const pinned = isLotInBuild(item);
-            const pinBtn = document.createElement('button');
-            pinBtn.type = 'button';
-            pinBtn.className = `btn-card-action ${pinned ? 'is-pinned' : ''}`;
-            pinBtn.dataset.pinKey = lotKey(item);
-            pinBtn.title = pinned ? 'Убрать из сборки' : 'Добавить в сборку';
-            pinBtn.textContent = pinned ? '📌 В сборке' : '📌';
-            pinBtn.addEventListener('click', () => toggleLotInBuild(item));
-
-            const copyBtn = document.createElement('button');
-            copyBtn.type = 'button';
-            copyBtn.className = 'btn-copy';
-            copyBtn.textContent = 'Копировать';
-            copyBtn.addEventListener('click', () => {
-                copyTextWithFeedback(copyBtn, formatLotForCopy(item), 'Копировать', '✓ Скопировано');
-            });
-
-            actionsWrap.append(pinBtn, copyBtn);
-            metaRow.append(leftMeta);
-
-            if (dbViewMode !== 'list') {
-                metaRow.appendChild(actionsWrap);
-            }
-
-            const desc = document.createElement('div');
-            desc.className = 'db-card-desc';
-            desc.textContent = item.description || 'Описание лота отсутствует.';
-
-            card.append(header, metaRow, desc);
-            if (dbViewMode === 'list') {
-                card.appendChild(actionsWrap);
-            }
-
-            grid.appendChild(card);
-        });
-    }
-
-    /* =========================================================
-       ПРЕДЛОЖЕНИЕ ЛОТА (GOOGLE ФОРМА)
-       ========================================================= */
-    function syncSuggestedLotId() {
-        const cat = document.getElementById('custom-lot-category').value;
-        const list = gachaDatabase[cat] || [];
-        const maxId = list.reduce((max, item) => {
-            const num = parseInt(item.id, 10);
-            return !isNaN(num) && num > max ? num : max;
-        }, 0);
-        document.getElementById('custom-lot-id').value = maxId + 1;
-        updateCustomLotPreview();
-    }
-
-    function buildCustomLotString() {
-        const cat = document.getElementById('custom-lot-category').value;
-        const targetFile = categoriesMeta[cat] ? categoriesMeta[cat].file : 'base.txt';
-        const id = document.getElementById('custom-lot-id').value.trim() || '1';
-        const name = document.getElementById('custom-lot-name').value.trim() || 'Название лота';
-        const ratingNum = parseFloat(document.getElementById('custom-lot-rating').value);
-        const rating = !isNaN(ratingNum) ? Math.min(10, Math.max(0.1, ratingNum)).toFixed(1) : '1.0';
-        const desc = document.getElementById('custom-lot-desc').value.trim() || 'Описание';
-        return `[${targetFile}] ${id}. ${name}, ${rating} #${desc}`;
-    }
-
-    function updateCustomLotPreview() {
-        document.getElementById('custom-lot-preview').textContent = buildCustomLotString();
-
-        const rawRating = parseFloat(document.getElementById('custom-lot-rating').value);
-        const badge = document.getElementById('custom-lot-rarity-badge');
-        const safeRating = isNaN(rawRating) ? 1.0 : Math.min(10, Math.max(0.1, rawRating));
-        const meta = getRarityMeta(safeRating);
-        applyRarityCssVars(badge, meta);
-        badge.textContent = meta.label;
-    }
-
-    function openGoogleFormWithLot() {
-        const rawName = document.getElementById('custom-lot-name').value.trim();
-        const rawRating = parseFloat(document.getElementById('custom-lot-rating').value);
-        const hintEl = document.getElementById('submit-status-hint');
-
-        hintEl.classList.remove('is-error', 'is-success');
-
-        if (!rawName || isNaN(rawRating) || rawRating < 0.1 || rawRating > 10.0) {
-            hintEl.textContent = 'Укажите название лота и корректный рейтинг от 0.1 до 10.0 перед отправкой.';
-            hintEl.classList.add('is-error');
-            if (!rawName) document.getElementById('custom-lot-name').focus();
-            return;
-        }
-
-        const lotLine = buildCustomLotString();
-
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(lotLine).then(() => {
-                hintEl.textContent = '✓ Строка скопирована! Вставьте её (Ctrl+V) в открывшуюся Google Форму.';
-                hintEl.classList.add('is-success');
-            }).catch(() => {});
-        }
-
-        const targetUrl = GOOGLE_FORM_URL.includes('{ENTRY}')
-            ? GOOGLE_FORM_URL.replace('{ENTRY}', encodeURIComponent(lotLine))
-            : GOOGLE_FORM_URL;
-
-        window.open(targetUrl, '_blank', 'noopener,noreferrer');
-    }
-
-    /* =========================================================
-       ИНИЦИАЛИЗАЦИЯ
-       ========================================================= */
-    loadThemePref();
-
-    document.addEventListener('DOMContentLoaded', () => {
-        document.querySelectorAll('.tab-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                SoundFX.click();
-                document.querySelectorAll('.tab-btn').forEach(b => {
-                    b.classList.remove('active');
-                    b.setAttribute('aria-selected', 'false');
-                });
-                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
-                btn.classList.add('active');
-                btn.setAttribute('aria-selected', 'true');
-                const tabId = btn.dataset.tab;
-                document.getElementById(`tab-${tabId}`).classList.add('active');
-                if (tabId === 'database') applyFilters();
-                if (tabId === 'build') renderBuild();
-            });
-        });
-
-        document.getElementById('btn-toggle-sources').addEventListener('click', () => {
-            SoundFX.click();
-            document.getElementById('sources-drawer').classList.toggle('hidden');
-        });
-
-        document.getElementById('btn-open-settings').addEventListener('click', () => {
-            SoundFX.click();
-            openSettingsModal();
-        });
-
-        document.getElementById('btn-close-settings').addEventListener('click', closeSettingsModal);
-        document.getElementById('settings-modal').addEventListener('click', e => {
-            if (e.target.id === 'settings-modal') closeSettingsModal();
-        });
-
-        document.getElementById('btn-toggle-sound').addEventListener('click', () => {
-            soundEnabled = !soundEnabled;
-            try { localStorage.setItem(SOUND_STORAGE_KEY, soundEnabled ? '1' : '0'); } catch (e) {}
-            syncSoundUI();
-            if (soundEnabled) SoundFX.click();
-        });
-
-        document.getElementById('btn-reload-db').addEventListener('click', loadAllDatabases);
-        document.getElementById('btn-roll').addEventListener('click', performRoll);
-        document.getElementById('btn-full-build').addEventListener('click', performFullBuildRoll);
-
-        document.getElementById('btn-skip-anim').addEventListener('click', () => {
-            if (activeRollSession) activeRollSession.skip();
-        });
-
-        document.getElementById('roll-anim-style').addEventListener('change', () => {
-            syncAnimControlsUI();
-            saveAnimPrefs();
-        });
-
-        document.getElementById('roll-anim-speed').addEventListener('change', () => {
-            syncAnimControlsUI();
-            saveAnimPrefs();
-        });
-
-        ['roll-cat-mode', 'roll-odds-mode', 'roll-pity-enabled'].forEach(id => {
-            document.getElementById(id).addEventListener('change', () => {
-                saveMechanicsPrefs();
-                syncPityUI();
-            });
-        });
-
-        document.getElementById('btn-copy-all').addEventListener('click', () => {
-            if (!currentRollResults.length) return;
-            const text = currentRollResults
-                .map((item, idx) => `--- Лот #${idx + 1} ---\n${formatLotForCopy(item)}`)
-                .join('\n\n');
-            copyTextWithFeedback(
-                document.getElementById('btn-copy-all'),
-                text,
-                'Скопировать весь мультиролл',
-                '✓ Весь список скопирован'
-            );
-        });
-
-        document.getElementById('btn-clear-history').addEventListener('click', () => {
-            rollHistory = [];
-            saveHistoryToStorage();
-            renderHistory();
-            showToast('История очищена');
-        });
-
-        document.getElementById('build-char-name').addEventListener('input', e => {
-            try { localStorage.setItem(BUILD_NAME_STORAGE_KEY, e.target.value); } catch (err) {}
-        });
-
-        document.getElementById('btn-export-build-png').addEventListener('click', exportBuildPng);
-        document.getElementById('btn-export-build').addEventListener('click', exportBuildFormatted);
-        document.getElementById('btn-export-build-txt').addEventListener('click', exportBuildTxt);
-        document.getElementById('btn-clear-build').addEventListener('click', () => {
-            if (buildItems.length === 0) return;
-            buildItems = [];
-            saveBuildToStorage();
-            refreshAllPinButtons();
-            renderBuild();
-            showToast('Сборка очищена');
-        });
-
-        document.getElementById('lot-modal').addEventListener('click', e => {
-            if (e.target.id === 'lot-modal') closeLotModal();
-        });
-
-        document.addEventListener('keydown', e => {
-            if (e.key === 'Escape') {
-                closeLotModal();
-                closeSettingsModal();
-            }
-        });
-
-        ['search-name', 'search-desc'].forEach(id => {
-            document.getElementById(id).addEventListener('input', () => {
-                updateClearButtons();
-                resetPageAndApply();
-            });
-        });
-
-        document.querySelectorAll('.btn-input-clear').forEach(btn => {
-            btn.addEventListener('click', () => {
-                const input = document.getElementById(btn.dataset.clear);
-                if (!input) return;
-                input.value = '';
-                input.focus();
-                updateClearButtons();
-                resetPageAndApply();
-            });
-        });
-
-        ['filter-category', 'filter-sort', 'filter-limit'].forEach(id => {
-            document.getElementById(id).addEventListener('change', resetPageAndApply);
-        });
-
-        document.getElementById('filter-rarity-class').addEventListener('change', e => {
-            const range = rarityRanges[e.target.value];
-            if (range) {
-                setRatingRange(range[0], range[1], false);
-                resetPageAndApply();
-            }
-        });
-
-        const minSlider = document.getElementById('rating-min-slider');
-        const maxSlider = document.getElementById('rating-max-slider');
-        const minInput = document.getElementById('rating-min-input');
-        const maxInput = document.getElementById('rating-max-input');
-
-        minSlider.addEventListener('input', () => {
-            let minVal = roundRating(parseFloat(minSlider.value));
-            const maxVal = roundRating(parseFloat(maxSlider.value));
-            if (minVal > maxVal) {
-                minVal = maxVal;
-                minSlider.value = minVal.toFixed(1);
-            }
-            minSlider.style.zIndex = '5';
-            maxSlider.style.zIndex = '3';
-            minInput.value = minVal.toFixed(1);
-            updateRatingVisuals(minVal, maxVal, true);
-            resetPageAndApply();
-        });
-
-        maxSlider.addEventListener('input', () => {
-            const minVal = roundRating(parseFloat(minSlider.value));
-            let maxVal = roundRating(parseFloat(maxSlider.value));
-            if (maxVal < minVal) {
-                maxVal = minVal;
-                maxSlider.value = maxVal.toFixed(1);
-            }
-            maxSlider.style.zIndex = '5';
-            minSlider.style.zIndex = '3';
-            maxInput.value = maxVal.toFixed(1);
-            updateRatingVisuals(minVal, maxVal, true);
-            resetPageAndApply();
-        });
-
-        minInput.addEventListener('input', () => {
-            const val = parseFloat(minInput.value);
-            if (isNaN(val) || val < 0.1 || val > 10.0) return;
-            const maxVal = roundRating(parseFloat(maxSlider.value));
-            const clampedMin = roundRating(Math.min(val, maxVal));
-            minSlider.value = clampedMin.toFixed(1);
-            updateRatingVisuals(clampedMin, maxVal, true);
-            resetPageAndApply();
-        });
-
-        maxInput.addEventListener('input', () => {
-            const val = parseFloat(maxInput.value);
-            if (isNaN(val) || val < 0.1 || val > 10.0) return;
-            const minVal = roundRating(parseFloat(minSlider.value));
-            const clampedMax = roundRating(Math.max(val, minVal));
-            maxSlider.value = clampedMax.toFixed(1);
-            updateRatingVisuals(minVal, clampedMax, true);
-            resetPageAndApply();
-        });
-
-        minInput.addEventListener('change', () => {
-            const raw = parseFloat(minInput.value);
-            const maxVal = roundRating(parseFloat(maxSlider.value));
-            const nextMin = isNaN(raw) ? 0.1 : Math.min(roundRating(Math.max(0.1, raw)), maxVal);
-            setRatingRange(nextMin, maxVal, true);
-            resetPageAndApply();
-        });
-
-        maxInput.addEventListener('change', () => {
-            const raw = parseFloat(maxInput.value);
-            const minVal = roundRating(parseFloat(minSlider.value));
-            const nextMax = isNaN(raw) ? 10.0 : Math.max(roundRating(Math.min(10.0, raw)), minVal);
-            setRatingRange(minVal, nextMax, true);
-            resetPageAndApply();
-        });
-
-        document.getElementById('btn-reset-filters').addEventListener('click', () => {
-            document.getElementById('search-name').value = '';
-            document.getElementById('search-desc').value = '';
-            document.getElementById('filter-category').value = 'all';
-            document.getElementById('filter-sort').value = 'num-asc';
-            document.getElementById('filter-limit').value = '48';
-            updateClearButtons();
-            setRatingRange(0.1, 10.0, true);
-            resetPageAndApply();
-        });
-
-        document.querySelectorAll('.view-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                document.querySelectorAll('.view-btn').forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-                dbViewMode = btn.dataset.view;
-                applyFilters();
-            });
-        });
-
-        document.getElementById('btn-page-prev').addEventListener('click', () => {
-            dbCurrentPage--;
-            applyFilters();
-        });
-
-        document.getElementById('btn-page-next').addEventListener('click', () => {
-            dbCurrentPage++;
-            applyFilters();
-        });
-
-        document.getElementById('custom-lot-category').addEventListener('change', syncSuggestedLotId);
-        ['custom-lot-id', 'custom-lot-rating', 'custom-lot-name', 'custom-lot-desc'].forEach(id => {
-            document.getElementById(id).addEventListener('input', updateCustomLotPreview);
-        });
-
-        document.getElementById('btn-open-google-form').addEventListener('click', openGoogleFormWithLot);
-        document.getElementById('btn-copy-custom-lot').addEventListener('click', () => {
-            copyTextWithFeedback(
-                document.getElementById('btn-copy-custom-lot'),
-                buildCustomLotString(),
-                'Только скопировать строку',
-                '✓ Скопировано'
-            );
-        });
-
-        loadSoundPref();
-        loadAnimPrefs();
-        loadMechanicsPrefs();
-        setRatingRange(0.1, 10.0, true);
-        updateCustomLotPreview();
-        loadBuildFromStorage();
-        loadHistoryFromStorage();
-        loadAllDatabases();
-    });
-</script>
-</body>
-</html>
