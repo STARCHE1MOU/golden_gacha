@@ -5536,5 +5536,772 @@
 
         const newCard = createRollCardElement(newItem, slotIndex, false);
         newCard.style.animationDelay = '0ms';
-        oldCardEl.replaceWith(newCard);
+        (oldCardEl.closest('.flip-card-slot') || oldCardEl).replaceWith(newCard);
     }
+function performCurseRoll() {
+        if (activeSessions.curse) activeSessions.curse.cancel();
+
+        const rollCount = parseInt(document.getElementById('curse-roll-count').value, 10) || 1;
+        const noDuplicates = document.getElementById('curse-roll-unique').checked;
+        lastCurseNoDuplicates = noDuplicates;
+
+        const stage = document.getElementById('curse-stage');
+        if (curseDatabase.length === 0) {
+            stage.innerHTML = '';
+            stage.classList.remove('has-items');
+            const err = document.createElement('div');
+            err.className = 'placeholder-text';
+            err.style.color = '#f87171';
+            err.textContent = 'Нет загруженных проклятий. Проверьте файл Curse.txt в разделе «Источники».';
+            stage.appendChild(err);
+            document.getElementById('btn-copy-all-curses').style.display = 'none';
+            document.getElementById('curse-stage-summary').textContent = 'Результат проклятий';
+            return;
+        }
+
+        const rolledCurses = [];
+        let workingPool = [...curseDatabase];
+
+        for (let i = 0; i < rollCount; i++) {
+            if (workingPool.length === 0) {
+                if (noDuplicates) break;
+                workingPool = [...curseDatabase];
+            }
+            const randIdx = Math.floor(Math.random() * workingPool.length);
+            const picked = workingPool[randIdx];
+            rolledCurses.push(picked);
+            if (noDuplicates) {
+                workingPool.splice(randIdx, 1);
+            }
+        }
+
+        launchAnimatedSession(
+            getCurseStageCfg(),
+            rolledCurses,
+            curseDatabase,
+            document.getElementById('curse-anim-style').value,
+            document.getElementById('curse-anim-speed').value,
+            `Выпало проклятий: ${rolledCurses.length}`
+        );
+    }
+
+    function rerollSingleCurseSlot(slotIndex, oldCardEl) {
+        if (activeSessions.curse) return;
+        const currentCurse = currentCurseResults[slotIndex];
+        if (!currentCurse || curseDatabase.length === 0) return;
+
+        const existingKeys = new Set(currentCurseResults.map(lotKey));
+        let filtered = lastCurseNoDuplicates
+            ? curseDatabase.filter(c => !existingKeys.has(lotKey(c)))
+            : curseDatabase.filter(c => lotKey(c) !== lotKey(currentCurse));
+
+        if (filtered.length === 0) {
+            filtered = curseDatabase.filter(c => lotKey(c) !== lotKey(currentCurse));
+        }
+        if (filtered.length === 0) {
+            filtered = curseDatabase;
+        }
+
+        const newCurse = filtered[Math.floor(Math.random() * filtered.length)];
+        if (!newCurse) return;
+
+        currentCurseResults[slotIndex] = newCurse;
+        pushCurseHistoryBatch([newCurse]);
+        SoundFX.flip();
+        SoundFX.revealCurse(newCurse.irreversible);
+
+        const newCard = createCurseCardElement(newCurse, slotIndex, false);
+        newCard.style.animationDelay = '0ms';
+        (oldCardEl.closest('.flip-card-slot') || oldCardEl).replaceWith(newCard);
+    }
+
+    function renderCurseCatalog() {
+        const query = document.getElementById('curse-search').value.toLowerCase().trim();
+        const typeFilter = document.getElementById('curse-filter-type').value;
+
+        let list = [...curseDatabase];
+
+        if (typeFilter === 'removable') {
+            list = list.filter(c => !c.irreversible);
+        } else if (typeFilter === 'irreversible') {
+            list = list.filter(c => c.irreversible);
+        }
+
+        if (query) {
+            if (query.startsWith('#')) {
+                const idQuery = query.slice(1).trim();
+                if (idQuery) {
+                    list = list.filter(c => String(c.id) === idQuery);
+                }
+            } else {
+                list = list.filter(c =>
+                    c.name.toLowerCase().includes(query) ||
+                    (c.description && c.description.toLowerCase().includes(query)) ||
+                    (c.removal && c.removal.toLowerCase().includes(query)) ||
+                    String(c.id) === query
+                );
+            }
+        }
+
+        list.sort((a, b) => Number(a.id) - Number(b.id));
+        document.getElementById('curse-catalog-counter').textContent = list.length;
+
+        const grid = document.getElementById('curse-catalog-grid');
+        grid.innerHTML = '';
+
+        if (list.length === 0) {
+            const empty = document.createElement('div');
+            empty.className = 'placeholder-text';
+            empty.style.cssText = 'grid-column: 1 / -1; padding: 36px 0;';
+            empty.textContent = curseDatabase.length === 0
+                ? 'База проклятий не загружена. Проверьте файл Curse.txt в разделе «Источники».'
+                : 'Проклятия по заданному фильтру не найдены.';
+            grid.appendChild(empty);
+            return;
+        }
+
+        list.forEach((curse, idx) => {
+            grid.appendChild(createCurseCardElement(curse, idx, true, { showReroll: false, showPin: true }));
+        });
+    }
+
+    /* =========================================================
+       БАЗА ДАННЫХ
+       ========================================================= */
+    function roundRating(val) {
+        return Math.round(val * 10) / 10;
+    }
+
+    function getCurrentRatingRange() {
+        const minVal = roundRating(parseFloat(document.getElementById('rating-min-slider').value) || 0.1);
+        const maxVal = roundRating(parseFloat(document.getElementById('rating-max-slider').value) || 10.0);
+        return [minVal, maxVal];
+    }
+
+    function updateRatingVisuals(minVal, maxVal, syncSelect = true) {
+        const minSlider = document.getElementById('rating-min-slider');
+        const maxSlider = document.getElementById('rating-max-slider');
+        const minInput = document.getElementById('rating-min-input');
+        const maxInput = document.getElementById('rating-max-input');
+        const fill = document.getElementById('range-track-fill');
+
+        const minPercent = ((minVal - 0.1) / 9.9) * 100;
+        const maxPercent = ((maxVal - 0.1) / 9.9) * 100;
+
+        const minMeta = getRarityMeta(minVal);
+        const maxMeta = getRarityMeta(maxVal);
+
+        fill.style.left = `${minPercent}%`;
+        fill.style.width = `${Math.max(0, maxPercent - minPercent)}%`;
+        fill.style.background = `linear-gradient(90deg, ${minMeta.color}, ${maxMeta.color})`;
+
+        minInput.style.color = minMeta.textColor;
+        maxInput.style.color = maxMeta.textColor;
+
+        if (minVal === maxVal) {
+            minSlider.style.zIndex = minVal > 5 ? '4' : '3';
+            maxSlider.style.zIndex = minVal > 5 ? '3' : '4';
+        }
+
+        if (syncSelect) {
+            const raritySelect = document.getElementById('filter-rarity-class');
+            const matchedKey = Object.keys(rarityRanges).find(
+                key => rarityRanges[key][0] === minVal && rarityRanges[key][1] === maxVal
+            );
+            raritySelect.value = matchedKey || 'custom';
+        }
+    }
+
+    function setRatingRange(minVal, maxVal, syncSelect = true) {
+        const min = roundRating(Math.min(10.0, Math.max(0.1, minVal)));
+        const max = roundRating(Math.min(10.0, Math.max(min, maxVal)));
+
+        document.getElementById('rating-min-slider').value = min.toFixed(1);
+        document.getElementById('rating-max-slider').value = max.toFixed(1);
+        document.getElementById('rating-min-input').value = min.toFixed(1);
+        document.getElementById('rating-max-input').value = max.toFixed(1);
+
+        updateRatingVisuals(min, max, syncSelect);
+    }
+
+    function updateClearButtons() {
+        document.querySelectorAll('.btn-input-clear').forEach(btn => {
+            const target = document.getElementById(btn.dataset.clear);
+            btn.classList.toggle('visible', Boolean(target && target.value.length > 0));
+        });
+    }
+
+    function resetPageAndApply() {
+        dbCurrentPage = 1;
+        applyFilters();
+    }
+
+    function applyFilters() {
+        const nameQuery = document.getElementById('search-name').value.toLowerCase().trim();
+        const descQuery = document.getElementById('search-desc').value.toLowerCase().trim();
+        const catFilter = document.getElementById('filter-category').value;
+        const [minRating, maxRating] = getCurrentRatingRange();
+        const sortBy = document.getElementById('filter-sort').value;
+        const limitVal = document.getElementById('filter-limit').value;
+
+        let combinedData = [];
+        Object.keys(gachaDatabase).forEach(cat => {
+            if (catFilter === 'all' || catFilter === cat) {
+                gachaDatabase[cat].forEach(item => combinedData.push({ ...item, categoryKey: cat }));
+            }
+        });
+
+        if (nameQuery) {
+            if (nameQuery.startsWith('#')) {
+                const idQuery = nameQuery.slice(1).trim();
+                if (idQuery) {
+                    combinedData = combinedData.filter(item => String(item.id) === idQuery);
+                }
+            } else {
+                combinedData = combinedData.filter(item =>
+                    item.name.toLowerCase().includes(nameQuery)
+                );
+            }
+        }
+
+        if (descQuery) {
+            combinedData = combinedData.filter(item =>
+                item.description && item.description.toLowerCase().includes(descQuery)
+            );
+        }
+
+        combinedData = combinedData.filter(item =>
+            item.rating >= minRating && item.rating <= maxRating
+        );
+
+        if (sortBy === 'num-asc') combinedData.sort((a, b) => a.id - b.id);
+        else if (sortBy === 'rate-desc') combinedData.sort((a, b) => b.rating - a.rating);
+        else if (sortBy === 'rate-asc') combinedData.sort((a, b) => a.rating - b.rating);
+
+        const totalFound = combinedData.length;
+        document.getElementById('db-counter').textContent = totalFound;
+
+        let displayData = combinedData;
+        const limitNoteEl = document.getElementById('db-limit-note');
+        const paginationEl = document.getElementById('db-pagination');
+
+        if (limitVal !== 'all') {
+            const limit = parseInt(limitVal, 10);
+            const totalPages = Math.ceil(totalFound / limit) || 1;
+            if (dbCurrentPage > totalPages) dbCurrentPage = totalPages;
+            if (dbCurrentPage < 1) dbCurrentPage = 1;
+
+            const startIndex = (dbCurrentPage - 1) * limit;
+            displayData = combinedData.slice(startIndex, startIndex + limit);
+
+            if (totalFound > limit) {
+                limitNoteEl.textContent = `(показаны ${startIndex + 1}–${Math.min(startIndex + limit, totalFound)})`;
+                paginationEl.style.display = 'flex';
+                document.getElementById('db-page-info').textContent = `Страница ${dbCurrentPage} из ${totalPages}`;
+                document.getElementById('btn-page-prev').disabled = dbCurrentPage === 1;
+                document.getElementById('btn-page-next').disabled = dbCurrentPage === totalPages;
+            } else {
+                limitNoteEl.textContent = '';
+                paginationEl.style.display = 'none';
+            }
+        } else {
+            limitNoteEl.textContent = '';
+            paginationEl.style.display = 'none';
+        }
+
+        const grid = document.getElementById('db-results-grid');
+        grid.className = `db-grid ${dbViewMode === 'list' ? 'list-view' : ''}`;
+        grid.innerHTML = '';
+
+        if (displayData.length === 0) {
+            const empty = document.createElement('div');
+            empty.className = 'placeholder-text';
+            empty.style.cssText = 'grid-column: 1 / -1; padding: 36px 0;';
+            empty.textContent = 'Лоты по заданным фильтрам не найдены.';
+            grid.appendChild(empty);
+            return;
+        }
+
+        displayData.forEach(item => {
+            const meta = getRarityMeta(item.rating);
+            const catMeta = categoriesMeta[item.categoryKey];
+
+            const card = document.createElement('article');
+            card.className = 'db-card';
+            applyRarityCssVars(card, meta);
+
+            const header = document.createElement('div');
+            header.className = 'db-card-header';
+
+            const title = document.createElement('span');
+            title.className = 'db-card-title';
+            title.textContent = item.name;
+
+            const num = document.createElement('span');
+            num.className = 'db-card-num tabular';
+            num.textContent = `#${item.id}`;
+
+            header.append(title, num);
+
+            const metaRow = document.createElement('div');
+            metaRow.className = 'db-card-meta';
+
+            const leftMeta = document.createElement('div');
+            leftMeta.className = 'db-card-meta-left';
+
+            const catSpan = document.createElement('span');
+            catSpan.textContent = `${catMeta.icon} ${catMeta.name}`;
+
+            const rankBadge = document.createElement('span');
+            rankBadge.className = 'lot-rarity-badge';
+            rankBadge.textContent = `${meta.label} · ${item.rating.toFixed(1)}`;
+
+            leftMeta.append(catSpan, rankBadge);
+
+            const actionsWrap = document.createElement('div');
+            actionsWrap.className = 'db-card-actions card-actions-group';
+
+            const pinned = isLotInBuild(item);
+            const pinBtn = document.createElement('button');
+            pinBtn.type = 'button';
+            pinBtn.className = `btn-card-action ${pinned ? 'is-pinned' : ''}`;
+            pinBtn.dataset.pinKey = lotKey(item);
+            pinBtn.title = pinned ? 'Убрать из сборки' : 'Добавить в сборку';
+            pinBtn.textContent = pinned ? '📌 В сборке' : '📌';
+            pinBtn.addEventListener('click', () => toggleLotInBuild(item));
+
+            const copyBtn = document.createElement('button');
+            copyBtn.type = 'button';
+            copyBtn.className = 'btn-copy';
+            copyBtn.textContent = 'Копировать';
+            copyBtn.addEventListener('click', () => {
+                copyTextWithFeedback(copyBtn, formatLotForCopy(item), 'Копировать', '✓ Скопировано');
+            });
+
+            actionsWrap.append(pinBtn, copyBtn);
+            metaRow.append(leftMeta);
+
+            if (dbViewMode !== 'list') {
+                metaRow.appendChild(actionsWrap);
+            }
+
+            const desc = document.createElement('div');
+            desc.className = 'db-card-desc';
+            desc.textContent = item.description || 'Описание лота отсутствует.';
+
+            card.append(header, metaRow, desc);
+            if (dbViewMode === 'list') {
+                card.appendChild(actionsWrap);
+            }
+
+            grid.appendChild(card);
+        });
+    }
+
+    /* =========================================================
+       ПРЕДЛОЖЕНИЕ ЛОТА (GOOGLE ФОРМА)
+       ========================================================= */
+    function syncSuggestedLotId() {
+        const cat = document.getElementById('custom-lot-category').value;
+        const list = gachaDatabase[cat] || [];
+        const maxId = list.reduce((max, item) => {
+            const num = parseInt(item.id, 10);
+            return !isNaN(num) && num > max ? num : max;
+        }, 0);
+        document.getElementById('custom-lot-id').value = maxId + 1;
+        updateCustomLotPreview();
+    }
+
+    function buildCustomLotString() {
+        const cat = document.getElementById('custom-lot-category').value;
+        const targetFile = categoriesMeta[cat] ? categoriesMeta[cat].file : 'base.txt';
+        const id = document.getElementById('custom-lot-id').value.trim() || '1';
+        const name = document.getElementById('custom-lot-name').value.trim() || 'Название лота';
+        const ratingNum = parseFloat(document.getElementById('custom-lot-rating').value);
+        const rating = !isNaN(ratingNum) ? Math.min(10, Math.max(0.1, ratingNum)).toFixed(1) : '1.0';
+        const desc = document.getElementById('custom-lot-desc').value.trim() || 'Описание';
+        return `[${targetFile}] ${id}. ${name}, ${rating} #${desc}`;
+    }
+
+    function updateCustomLotPreview() {
+        document.getElementById('custom-lot-preview').textContent = buildCustomLotString();
+
+        const rawRating = parseFloat(document.getElementById('custom-lot-rating').value);
+        const badge = document.getElementById('custom-lot-rarity-badge');
+        const safeRating = isNaN(rawRating) ? 1.0 : Math.min(10, Math.max(0.1, rawRating));
+        const meta = getRarityMeta(safeRating);
+        applyRarityCssVars(badge, meta);
+        badge.textContent = meta.label;
+    }
+
+    function openGoogleFormWithLot() {
+        const rawName = document.getElementById('custom-lot-name').value.trim();
+        const rawRating = parseFloat(document.getElementById('custom-lot-rating').value);
+        const hintEl = document.getElementById('submit-status-hint');
+
+        hintEl.classList.remove('is-error', 'is-success');
+
+        if (!rawName || isNaN(rawRating) || rawRating < 0.1 || rawRating > 10.0) {
+            hintEl.textContent = 'Укажите название лота и корректный рейтинг от 0.1 до 10.0 перед отправкой.';
+            hintEl.classList.add('is-error');
+            if (!rawName) document.getElementById('custom-lot-name').focus();
+            return;
+        }
+
+        const lotLine = buildCustomLotString();
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(lotLine).then(() => {
+                hintEl.textContent = '✓ Строка скопирована! Вставьте её (Ctrl+V) в открывшуюся Google Форму.';
+                hintEl.classList.add('is-success');
+            }).catch(() => {});
+        }
+
+        const targetUrl = GOOGLE_FORM_URL.includes('{ENTRY}')
+            ? GOOGLE_FORM_URL.replace('{ENTRY}', encodeURIComponent(lotLine))
+            : GOOGLE_FORM_URL;
+
+        window.open(targetUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    /* =========================================================
+       ИНИЦИАЛИЗАЦИЯ
+       ========================================================= */
+    loadThemePref();
+
+    document.addEventListener('DOMContentLoaded', () => {
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                SoundFX.click();
+                document.querySelectorAll('.tab-btn').forEach(b => {
+                    b.classList.remove('active');
+                    b.setAttribute('aria-selected', 'false');
+                });
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                btn.classList.add('active');
+                btn.setAttribute('aria-selected', 'true');
+                const tabId = btn.dataset.tab;
+                document.getElementById(`tab-${tabId}`).classList.add('active');
+                if (tabId === 'database') applyFilters();
+                if (tabId === 'build') renderBuild();
+                if (tabId === 'curses') renderCurseCatalog();
+            });
+        });
+
+        /* Подвкладки Проклятий */
+        document.querySelectorAll('.subtab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                SoundFX.click();
+                document.querySelectorAll('.subtab-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const view = btn.dataset.curseView;
+                document.getElementById('curse-view-roll').classList.toggle('hidden', view !== 'roll');
+                document.getElementById('curse-view-catalog').classList.toggle('hidden', view !== 'catalog');
+                if (view === 'catalog') renderCurseCatalog();
+            });
+        });
+
+        document.getElementById('btn-toggle-sources').addEventListener('click', () => {
+            SoundFX.click();
+            document.getElementById('sources-drawer').classList.toggle('hidden');
+        });
+
+        document.getElementById('btn-open-settings').addEventListener('click', () => {
+            SoundFX.click();
+            openSettingsModal();
+        });
+
+        document.getElementById('btn-close-settings').addEventListener('click', closeSettingsModal);
+        document.getElementById('settings-modal').addEventListener('click', e => {
+            if (e.target.id === 'settings-modal') closeSettingsModal();
+        });
+
+        document.getElementById('btn-toggle-sound').addEventListener('click', () => {
+            soundEnabled = !soundEnabled;
+            try { localStorage.setItem(SOUND_STORAGE_KEY, soundEnabled ? '1' : '0'); } catch (e) {}
+            syncSoundUI();
+            if (soundEnabled) SoundFX.click();
+        });
+
+        document.getElementById('btn-reload-db').addEventListener('click', loadAllDatabases);
+        document.getElementById('btn-roll').addEventListener('click', performRoll);
+        document.getElementById('btn-full-build').addEventListener('click', performFullBuildRoll);
+        document.getElementById('btn-roll-curse').addEventListener('click', performCurseRoll);
+
+        document.getElementById('btn-skip-anim').addEventListener('click', () => {
+            if (activeSessions.gacha) activeSessions.gacha.skip();
+        });
+
+        document.getElementById('btn-skip-curse-anim').addEventListener('click', () => {
+            if (activeSessions.curse) activeSessions.curse.skip();
+        });
+
+        ['roll-anim-style', 'roll-anim-speed'].forEach(id => {
+            document.getElementById(id).addEventListener('change', () => {
+                syncAnimControlsUI('gacha');
+                saveAnimPrefs(
+                    document.getElementById('roll-anim-style').value,
+                    document.getElementById('roll-anim-speed').value
+                );
+            });
+        });
+
+        ['curse-anim-style', 'curse-anim-speed'].forEach(id => {
+            document.getElementById(id).addEventListener('change', () => {
+                syncAnimControlsUI('curse');
+                saveAnimPrefs(
+                    document.getElementById('curse-anim-style').value,
+                    document.getElementById('curse-anim-speed').value
+                );
+            });
+        });
+
+        ['roll-cat-mode', 'roll-odds-mode', 'roll-pity-enabled'].forEach(id => {
+            document.getElementById(id).addEventListener('change', () => {
+                saveMechanicsPrefs();
+                syncPityUI();
+            });
+        });
+
+        document.getElementById('btn-copy-all').addEventListener('click', () => {
+            if (!currentRollResults.length) return;
+            const text = currentRollResults
+                .map((item, idx) => `--- Лот #${idx + 1} ---\n${formatLotForCopy(item)}`)
+                .join('\n\n');
+            copyTextWithFeedback(
+                document.getElementById('btn-copy-all'),
+                text,
+                'Скопировать весь мультиролл',
+                '✓ Весь список скопирован'
+            );
+        });
+
+        document.getElementById('btn-copy-all-curses').addEventListener('click', () => {
+            if (!currentCurseResults.length) return;
+            const text = currentCurseResults
+                .map((c, idx) => `--- Проклятие #${idx + 1} ---\n${formatLotForCopy(c)}`)
+                .join('\n\n');
+            copyTextWithFeedback(
+                document.getElementById('btn-copy-all-curses'),
+                text,
+                'Скопировать все',
+                '✓ Скопировано'
+            );
+        });
+
+        document.getElementById('btn-clear-history').addEventListener('click', () => {
+            rollHistory = [];
+            saveHistoryToStorage();
+            renderHistory();
+            showToast('История очищена');
+        });
+
+        document.getElementById('btn-clear-curse-history').addEventListener('click', () => {
+            curseHistory = [];
+            saveCurseHistoryToStorage();
+            renderCurseHistory();
+            showToast('История проклятий очищена');
+        });
+
+        document.getElementById('build-char-name').addEventListener('input', e => {
+            try { localStorage.setItem(BUILD_NAME_STORAGE_KEY, e.target.value); } catch (err) {}
+        });
+
+        document.getElementById('btn-export-build-png').addEventListener('click', exportBuildPng);
+        document.getElementById('btn-export-build').addEventListener('click', exportBuildFormatted);
+        document.getElementById('btn-export-build-txt').addEventListener('click', exportBuildTxt);
+        document.getElementById('btn-clear-build').addEventListener('click', () => {
+            if (buildItems.length === 0 && buildCurses.length === 0) return;
+            buildItems = [];
+            buildCurses = [];
+            saveBuildToStorage();
+            refreshAllPinButtons();
+            renderBuild();
+            showToast('Сборка очищена');
+        });
+
+        document.getElementById('lot-modal').addEventListener('click', e => {
+            if (e.target.id === 'lot-modal') closeLotModal();
+        });
+
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') {
+                closeLotModal();
+                closeSettingsModal();
+            }
+        });
+
+        ['search-name', 'search-desc'].forEach(id => {
+            document.getElementById(id).addEventListener('input', () => {
+                updateClearButtons();
+                resetPageAndApply();
+            });
+        });
+
+        document.getElementById('curse-search').addEventListener('input', () => {
+            updateClearButtons();
+            renderCurseCatalog();
+        });
+
+        document.getElementById('curse-filter-type').addEventListener('change', renderCurseCatalog);
+
+        document.getElementById('btn-reset-curse-filters').addEventListener('click', () => {
+            document.getElementById('curse-search').value = '';
+            document.getElementById('curse-filter-type').value = 'all';
+            updateClearButtons();
+            renderCurseCatalog();
+        });
+
+        document.querySelectorAll('.btn-input-clear').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const input = document.getElementById(btn.dataset.clear);
+                if (!input) return;
+                input.value = '';
+                input.focus();
+                updateClearButtons();
+                if (btn.dataset.clear === 'curse-search') {
+                    renderCurseCatalog();
+                } else {
+                    resetPageAndApply();
+                }
+            });
+        });
+
+        ['filter-category', 'filter-sort', 'filter-limit'].forEach(id => {
+            document.getElementById(id).addEventListener('change', resetPageAndApply);
+        });
+
+        document.getElementById('filter-rarity-class').addEventListener('change', e => {
+            const range = rarityRanges[e.target.value];
+            if (range) {
+                setRatingRange(range[0], range[1], false);
+                resetPageAndApply();
+            }
+        });
+
+        const minSlider = document.getElementById('rating-min-slider');
+        const maxSlider = document.getElementById('rating-max-slider');
+        const minInput = document.getElementById('rating-min-input');
+        const maxInput = document.getElementById('rating-max-input');
+
+        minSlider.addEventListener('input', () => {
+            let minVal = roundRating(parseFloat(minSlider.value));
+            const maxVal = roundRating(parseFloat(maxSlider.value));
+            if (minVal > maxVal) {
+                minVal = maxVal;
+                minSlider.value = minVal.toFixed(1);
+            }
+            minSlider.style.zIndex = '5';
+            maxSlider.style.zIndex = '3';
+            minInput.value = minVal.toFixed(1);
+            updateRatingVisuals(minVal, maxVal, true);
+            resetPageAndApply();
+        });
+
+        maxSlider.addEventListener('input', () => {
+            const minVal = roundRating(parseFloat(minSlider.value));
+            let maxVal = roundRating(parseFloat(maxSlider.value));
+            if (maxVal < minVal) {
+                maxVal = minVal;
+                maxSlider.value = maxVal.toFixed(1);
+            }
+            maxSlider.style.zIndex = '5';
+            minSlider.style.zIndex = '3';
+            maxInput.value = maxVal.toFixed(1);
+            updateRatingVisuals(minVal, maxVal, true);
+            resetPageAndApply();
+        });
+
+        minInput.addEventListener('input', () => {
+            const val = parseFloat(minInput.value);
+            if (isNaN(val) || val < 0.1 || val > 10.0) return;
+            const maxVal = roundRating(parseFloat(maxSlider.value));
+            const clampedMin = roundRating(Math.min(val, maxVal));
+            minSlider.value = clampedMin.toFixed(1);
+            updateRatingVisuals(clampedMin, maxVal, true);
+            resetPageAndApply();
+        });
+
+        maxInput.addEventListener('input', () => {
+            const val = parseFloat(maxInput.value);
+            if (isNaN(val) || val < 0.1 || val > 10.0) return;
+            const minVal = roundRating(parseFloat(minSlider.value));
+            const clampedMax = roundRating(Math.max(val, minVal));
+            maxSlider.value = clampedMax.toFixed(1);
+            updateRatingVisuals(minVal, clampedMax, true);
+            resetPageAndApply();
+        });
+
+        minInput.addEventListener('change', () => {
+            const raw = parseFloat(minInput.value);
+            const maxVal = roundRating(parseFloat(maxSlider.value));
+            const nextMin = isNaN(raw) ? 0.1 : Math.min(roundRating(Math.max(0.1, raw)), maxVal);
+            setRatingRange(nextMin, maxVal, true);
+            resetPageAndApply();
+        });
+
+        maxInput.addEventListener('change', () => {
+            const raw = parseFloat(maxInput.value);
+            const minVal = roundRating(parseFloat(minSlider.value));
+            const nextMax = isNaN(raw) ? 10.0 : Math.max(roundRating(Math.min(10.0, raw)), minVal);
+            setRatingRange(minVal, nextMax, true);
+            resetPageAndApply();
+        });
+
+        document.getElementById('btn-reset-filters').addEventListener('click', () => {
+            document.getElementById('search-name').value = '';
+            document.getElementById('search-desc').value = '';
+            document.getElementById('filter-category').value = 'all';
+            document.getElementById('filter-sort').value = 'num-asc';
+            document.getElementById('filter-limit').value = '48';
+            updateClearButtons();
+            setRatingRange(0.1, 10.0, true);
+            resetPageAndApply();
+        });
+
+        document.querySelectorAll('.view-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.view-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                dbViewMode = btn.dataset.view;
+                applyFilters();
+            });
+        });
+
+        document.getElementById('btn-page-prev').addEventListener('click', () => {
+            dbCurrentPage--;
+            applyFilters();
+        });
+
+        document.getElementById('btn-page-next').addEventListener('click', () => {
+            dbCurrentPage++;
+            applyFilters();
+        });
+
+        document.getElementById('custom-lot-category').addEventListener('change', syncSuggestedLotId);
+        ['custom-lot-id', 'custom-lot-rating', 'custom-lot-name', 'custom-lot-desc'].forEach(id => {
+            document.getElementById(id).addEventListener('input', updateCustomLotPreview);
+        });
+
+        document.getElementById('btn-open-google-form').addEventListener('click', openGoogleFormWithLot);
+        document.getElementById('btn-copy-custom-lot').addEventListener('click', () => {
+            copyTextWithFeedback(
+                document.getElementById('btn-copy-custom-lot'),
+                buildCustomLotString(),
+                'Только скопировать строку',
+                '✓ Скопировано'
+            );
+        });
+
+        loadSoundPref();
+        loadAnimPrefs();
+        loadMechanicsPrefs();
+        setRatingRange(0.1, 10.0, true);
+        updateCustomLotPreview();
+        loadBuildFromStorage();
+        loadHistoryFromStorage();
+        loadAllDatabases();
+    });
+</script>
+</body>
+</html>
